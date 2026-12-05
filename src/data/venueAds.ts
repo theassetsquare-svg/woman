@@ -8,6 +8,7 @@ export interface VenueAd { id: string; card: string; nick: string; tel: string; 
 
 export const venueAds: VenueAd[] = [
   { id: "ilsan-room", card: "/ilsan/room/card-ilsan-room-48327aed.png", nick: "일산룸 총책임자 신실장", tel: "010-3541-0027", alt: "일산룸 일산룸 총책임자 신실장 010-3541-0027 광고문의 카톡 besta12" },
+  { id: "daejeon-won-night", card: "/daejeon/won-night/card-daejeon-won-night-9acbab24.png", nick: "홍길동", tel: "010-3242-1504", alt: "대전원나이트 홍길동 010-3242-1504 광고문의 카톡 besta12" },
 ];
 
 export function getVenueAd(venueId: string): VenueAd | undefined {

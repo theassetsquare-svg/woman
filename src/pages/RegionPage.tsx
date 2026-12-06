@@ -4,6 +4,7 @@ import { regions, getVenuesByRegion, getRegionName, getRegionCount, getMainLink 
 import { regionSeo } from '../data/regionSeo';
 import { staticVenueLinks } from '../data/staticVenueLinks';
 import { getInquiryCard } from '../data/inquiryCards';
+import { getVenueAd } from '../data/venueAds';
 import { getRepLink } from '../data/repLinks';
 import { useOgMeta } from '../hooks/useOgMeta';
 import { useRobots } from '../hooks/useRobots';
@@ -22,6 +23,9 @@ export default function RegionPage() {
   const staticLinks = staticVenueLinks.filter((s) => s.region === regionId);
   // 전체57-1(2026-10-25) — 광고문의 카드가 있는 지역 쪽(scripts/prerender.mjs 와 같은 카드)
   const inq = region ? getInquiryCard(region.id) : undefined;
+  // 2026-12-06 — 광고주 세트가 있는 지역 쪽(venueAds 의 지역 id): 그 광고주 카드 · 「광고」 · 연락처 · 문의 줄 · 고정 전화바(번호만)
+  const ad = region ? getVenueAd(region.id) : undefined;
+  const card = ad || inq;
   // 네이버70-1(2026-11-08) — 대표 쪽이 다른 사이트에 있는 겹침 쪽이면 h1 바로 뒤에 링크 한 줄(src/data/repLinks.ts)
   const rep = region ? getRepLink('/' + region.id) : undefined;
 
@@ -30,9 +34,9 @@ export default function RegionPage() {
       ? {
           title: seo?.title || `${getRegionName(region.id)} 밤문화 가이드`,
           description: seo?.desc || `${getRegionName(region.id)} 지역 밤문화 정보를 정리했습니다.`,
-          image: inq ? inq.card : '',
+          image: card ? card.card : '',
           url: `/${region.id}`,
-          imageAlt: inq?.alt,
+          imageAlt: card?.alt,
         }
       : { title: '지역을 찾을 수 없습니다', description: '', image: '', url: '' }
   );
@@ -78,20 +82,31 @@ export default function RegionPage() {
       </nav>
 
       <div className="mb-8">
+        {ad && (
+          <p className="mb-2">
+            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span>
+          </p>
+        )}
         <h1 className="mb-2">{region.name} 밤문화 가이드</h1>
         {rep && (
           <p className="zq-replink" data-r="replink" style={{ margin: '6px 0 16px', fontSize: '.95rem', lineHeight: 1.7 }}>
             {rep.name} 안내는 <a href={rep.href}>{rep.label}</a>로 옮겨 정리했습니다. {rep.tail}
           </p>
         )}
-        {inq && (
+        {card && (
           <img
-            src={inq.card}
-            alt={inq.alt}
+            src={card.card}
+            alt={card.alt}
             width={1200}
             height={1200}
             style={{ display: 'block', width: '100%', maxWidth: 480, height: 'auto', margin: '0 auto 1.5rem', borderRadius: 16 }}
           />
+        )}
+        {ad && (
+          <ul className="text-sm text-[#111111] mb-4 space-y-1">
+            <li><strong>연락처</strong> {ad.tel}</li>
+            <li><strong>문의</strong> 담당 {ad.nick}</li>
+          </ul>
         )}
         <p className="text-[#475569] text-sm leading-relaxed">
           {seo ? seo.desc : `${region.name} 지역 검증된 ${venueList.length}곳 정보를 확인하세요.`}
@@ -165,6 +180,13 @@ export default function RegionPage() {
           <li>방문 전 반드시 전화로 영업 여부를 확인하세요.</li>
         </ul>
       </div>
+
+      {/* 광고주 지역 쪽 — 아래 고정 전화바(번호만 · 가게 쪽과 같은 꼴) */}
+      {ad && (
+        <a href={`tel:${ad.tel.replace(/-/g, '')}`} className="phone-bar flex items-center justify-center gap-3">
+          <span className="text-white font-bold">{ad.tel}</span>
+        </a>
+      )}
     </div>
   );
 }

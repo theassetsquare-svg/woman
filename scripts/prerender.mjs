@@ -206,11 +206,16 @@ function buildLinkVenues(list) {
 function regionBody(regionId, desc, list) {
   const name = getRegionName(regionId);
   // 전체57-1(2026-10-25) — 광고문의 카드가 있는 지역 쪽만 h1 바로 뒤에 카드 그림(그 밖의 지역 쪽은 앞 판과 같다)
-  const inq = inquiryCards[regionId];
+  // 2026-12-06 — 광고주 세트가 있는 지역 쪽(src/data/venueAds.ts · id = 지역 id): 가게 쪽(venueBody)과 같은 카드 · 「광고」 · 연락처 · 문의 줄 · 고정 전화바(번호만)
+  const ad = venueAds[regionId];
+  const inq = ad || inquiryCards[regionId];
   const inqImg = inq ? `\n<img src="${escAttr(inq.card)}" width="1200" height="1200" alt="${escAttr(inq.alt)}" style="max-width:100%;height:auto" />` : '';
-  return `<h1>${escHtml(name)} 나이트·클럽</h1>${repLinkHtml('/' + regionId)}${inqImg}${para(desc)}
+  const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span></p>\n' : '';
+  const adInfo = ad ? `\n<ul><li><strong>연락처</strong> ${escHtml(ad.tel)}</li><li><strong>문의</strong> 담당 ${escHtml(ad.nick)}</li></ul>` : '';
+  const adBar = ad ? `\n<a href="${telHref(ad.tel)}" class="phone-bar flex items-center justify-center gap-3"><span class="text-white font-bold">${escHtml(ad.tel)}</span></a>` : '';
+  return `${adMark}<h1>${escHtml(name)} 나이트·클럽</h1>${repLinkHtml('/' + regionId)}${inqImg}${adInfo}${para(desc)}
 <h2>${escHtml(name)} 업소 목록 (${list.length}곳)</h2>${listLinks(list)}
-${napLink(name + ' 밤문화')}`;
+${napLink(name + ' 밤문화')}${adBar}`;
 }
 function categoryBody(label, key, desc, list) {
   return `<h1>전국 ${escHtml(label)} 전체보기</h1>${para(desc)}
@@ -338,7 +343,8 @@ for (const regionId of regions) {
     ],
   };
   // 전체57-1(2026-10-25) — 광고문의 카드가 있는 지역 쪽: og:image(·twitter·종류·대체 글) + 구조화 데이터 그림을 그 카드로
-  const inqR = inquiryCards[regionId];
+  // 2026-12-06 — 광고주 세트가 있는 지역 쪽(venueAds 의 지역 id)은 그 광고주 카드가 먼저
+  const inqR = venueAds[regionId] || inquiryCards[regionId];
   const jsonLdR = [breadcrumb];
   if (inqR) jsonLdR.push({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, url: S(`${BASE}/${regionId}`), image: `${BASE}${inqR.card}` });
   writePage(`/${regionId}`, generateHTML({

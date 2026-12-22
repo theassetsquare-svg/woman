@@ -7,7 +7,7 @@
  * → JS 미실행 크롤러(GPTBot·ClaudeBot·Perplexity·구글 첫 크롤·소셜)가
  *   본문/FAQ/놀쿨 링크를 curl(비-JS)로 그대로 본다.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { parseVenueContent } from './lib-content.mjs';
 
 const BASE = 'https://ff.nolcool.com';
@@ -143,7 +143,7 @@ function venueBody(v) {
   } else if (inq) nap.push(`<li><strong>문의</strong> ${escHtml(inq.text)}</li>`);
   const card = ad || inq;
   const inqImg = card ? `\n<img src="${escAttr(card.card)}" width="1200" height="1200" alt="${escAttr(card.alt)}" style="max-width:100%;height:auto" />` : '';
-  const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span></p>\n' : '';
+  const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span></p>\n' : '';
   const adBar = ad ? `\n<a href="${telHref(ad.tel)}" class="phone-bar flex items-center justify-center gap-3"><span class="text-white font-bold">${escHtml(ad.tel)}</span></a>` : '';
   const napBlock = nap.length ? `<h2>${escHtml(v.keyword)} 위치·이용 안내</h2><ul>${nap.join('')}</ul>` : '';
   // 관련 업소(실연관: 같은 지역 + 같은 유형) — dead-end 방지·페이지간 이동
@@ -210,7 +210,7 @@ function regionBody(regionId, desc, list) {
   const ad = venueAds[regionId];
   const inq = ad || inquiryCards[regionId];
   const inqImg = inq ? `\n<img src="${escAttr(inq.card)}" width="1200" height="1200" alt="${escAttr(inq.alt)}" style="max-width:100%;height:auto" />` : '';
-  const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span></p>\n' : '';
+  const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span></p>\n' : '';
   const adInfo = ad ? `\n<ul><li><strong>연락처</strong> ${escHtml(ad.tel)}</li><li><strong>문의</strong> 담당 ${escHtml(ad.nick)}</li></ul>` : '';
   const adBar = ad ? `\n<a href="${telHref(ad.tel)}" class="phone-bar flex items-center justify-center gap-3"><span class="text-white font-bold">${escHtml(ad.tel)}</span></a>` : '';
   return `${adMark}<h1>${escHtml(name)} 나이트·클럽</h1>${repLinkHtml('/' + regionId)}${inqImg}${adInfo}${para(desc)}
@@ -244,6 +244,12 @@ function siteNav() {
   return `<nav aria-label="사이트 메뉴"><a href="${S(BASE)}" target="_blank" rel="noopener noreferrer">놀쿨 홈</a> · ${cats} · ${hubs}</nav>`;
 }
 
+// 사이트92-1(2026-12-23) — 화면 바닥글(components/Layout.tsx)에 있는 19세 안내 · 고지 · 문의 줄을 미리 만든 HTML 에도 같은 글로 둔다(로봇과 사람이 같은 것을 봄 · 홈 제외)
+const SITE_NOTICE = readFileSync('src/data/siteNotice.ts', 'utf8').match(/SITE_NOTICE = "([^"]+)"/)[1];
+function siteFoot() {
+  return `<footer><p>본 사이트는 만 19세 이상 이용 가능합니다.</p><p>${escHtml(SITE_NOTICE)}</p><p>광고문의 카톡 besta12</p></footer>`;
+}
+
 // ====== generateHTML ======
 function generateHTML(opts) {
   const { title, description, ogImage, jsonLd, bodyHtml } = opts;
@@ -267,7 +273,7 @@ function generateHTML(opts) {
     const ldScripts = jsonLd.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`).join('\n    ');
     html = html.replace('</head>', `    ${ldScripts}\n  </head>`);
   }
-  const inner = (bodyHtml || '') + siteNav();
+  const inner = (bodyHtml || '') + siteNav() + siteFoot();
   html = html.replace('<div id="root"></div>', `<div id="root">${inner}</div>`);
   return html;
 }
@@ -331,6 +337,8 @@ for (const m of regionSeoSrc.matchAll(/'([a-z0-9-]+)':\s*\{\s*title:\s*"([^"]*)"
   regionMeta[m[1]] = { title: m[2], desc: m[3] };
 }
 for (const regionId of regions) {
+  // 2026-12-23 — 정적으로 둔 지역 쪽(public/<지역>/index.html · 지금 busan)은 빌드가 그대로 옮긴 파일을 쓴다(앱 지역 쪽으로 덮지 않음 · 사이트맵에는 그대로 들어감)
+  if (existsSync(`public/${regionId}/index.html`)) { count++; continue; }
   const name = getRegionName(regionId);
   const meta = regionMeta[regionId] || { title: `${name} 밤문화 가이드`, desc: `${name} 지역 밤문화 정보를 정리했습니다.` };
   const list = linkVenues.filter((v) => v.region === regionId);
@@ -476,7 +484,7 @@ for (const v of venues) {
 {
   const staticPaths = ['/', '/venues', ...categoryPages.map((c) => c.path), '/quiz', '/safety', '/magazine', '/ranking', '/events', '/map', '/community', '/community/guidelines'];
   const all = [...staticPaths, ...regions.map((r) => `/${r}`), ...venues.map((v) => v.path)].filter((p) => !NOINDEX.has(p));   // 정리68-2 — noindex 쪽은 사이트맵에서 뺌
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜(새벽에 하루 이르게 적히던 것)
   const NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
   const urls = all.map((p) => {
     const loc = p === '/' ? `${BASE}/` : `${BASE}${p}/`;

@@ -51,8 +51,7 @@ export function ComparisonTable({ venue }: { venue: Venue }) {
   const rows = [
     { label: '위치', a: venue.area, b: opponent.area },
     { label: '영업시간', a: venue.hours, b: opponent.hours },
-    { label: '담당', a: venue.contact ? `${venue.contact} 실장` : '-', b: opponent.contact ? `${opponent.contact} 실장` : '-' },
-    { label: '연락처', a: venue.phone, b: opponent.phone },
+    // 담당 · 연락처 줄은 두지 않는다 — 견주는 가게의 번호가 다른 가게 쪽에 찍히던 것(2026-12-23)
     { label: '분위기', a: venue.tags[0] || '-', b: opponent.tags[0] || '-' },
   ];
 
@@ -919,7 +918,12 @@ export function SimpleMap({ venue }: { venue: Venue }) {
     jeju: { station: '제주시', landmark: '중앙로' },
   };
 
-  const info = landmarks[venue.region] || { station: `${venue.area}역`, landmark: `${venue.area} 중심가` };
+  // 2026-12-23 — 부산은 가게마다 역이 달라(온천장 · 서면) 지역 한 줄로 적으면 틀린다 → 가게 id 로 먼저 찾는다
+  const byVenue: Record<string, { station: string; landmark: string }> = {
+    'busan-asiad-night': { station: '온천장역', landmark: '허심청' },
+  };
+
+  const info = byVenue[venue.id] || landmarks[venue.region] || { station: `${venue.area}역`, landmark: `${venue.area} 중심가` };
 
   return (
     <section className="my-8">

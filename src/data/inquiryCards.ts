@@ -16,6 +16,9 @@ export const inquiryCards: InquiryCard[] = [
   // 지역 쪽 둘 — id 는 지역 id · 카드 첫 줄은 그 쪽 주제 · scripts/prerender.mjs 의 지역 쪽과 src/pages/RegionPage.tsx 가 읽는다
   { id: "uijeongbu", card: "/uijeongbu/card-uijeongbu-c964d58b.png", text: "광고문의 카톡 besta12", alt: "의정부 나이트·클럽 광고문의 카톡 besta12" },
   { id: "ulsan", card: "/ulsan/card-ulsan-4260cc09.png", text: "광고문의 카톡 besta12", alt: "울산 나이트 광고문의 카톡 besta12" },
+  // 2026-12-23 — 대전원나이트 가게 쪽 · 대전 지역 쪽(대표님 2026-12-22 19:21 · 닉네임 · 번호 0)
+  { id: "daejeon-won-night", card: "/daejeon/won-night/card-daejeon-won-night-740801f2.png", text: "광고문의 카톡 besta12", alt: "대전원나이트 광고문의 카톡 besta12" },
+  { id: "daejeon", card: "/daejeon/card-daejeon-f6a03fe1.png", text: "광고문의 카톡 besta12", alt: "대전 나이트 광고문의 카톡 besta12" },
 ];
 
 // 가게 id 또는 지역 id(가게 id 와 겹치는 이름 없음)

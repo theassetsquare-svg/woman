@@ -12,4 +12,7 @@ export const staticVenueLinks: StaticVenueLink[] = [
   { region: "ilsan", name: "일산명월관요정", tail: "일산 요정", href: "https://ff.nolcool.com/ilsan/myeongwolgwan/", category: "yojeong", area: "일산", after: "haeundae-goguryeo" },
   // 전체57-1(2026-10-25) — 성남샴푸나이트(광고주 이쁜이)도 같은 꼴: 정적 쪽(public/seongnam/shampoo-night/index.html)으로 둔다.
   { region: "seongnam", name: "성남샴푸나이트", tail: "성남 나이트", href: "https://ff.nolcool.com/seongnam/shampoo-night/", category: "night", area: "성남", after: "indeogwon-gukbingwan-night" },
+  // 2026-12-23 — 부산연산동물나이트 · 부산물나이트(광고주 백마)도 같은 꼴: 정적 쪽(public/busan/yeonsan-mul-night · public/busan/mul-night)으로 둔다. 지역 쪽 /busan/ 도 정적이다.
+  { region: "busan", name: "부산연산동물나이트", tail: "부산 나이트", href: "https://ff.nolcool.com/busan/yeonsan-mul-night/", category: "night", area: "부산연산동", after: "gumi-hobak-night" },
+  { region: "busan", name: "부산물나이트", tail: "부산 나이트", href: "https://ff.nolcool.com/busan/mul-night/", category: "night", area: "부산", after: "busan-asiad-night" },
 ];

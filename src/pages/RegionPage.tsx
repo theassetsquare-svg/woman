@@ -12,6 +12,9 @@ import VenueCard from '../components/VenueCard';
 
 const BASE = 'https://ff.nolcool.com';
 const MAIN = getMainLink();
+// 2026-12-23 — 정적 쪽(public/<지역>/index.html)으로 둔 지역. 앱 안에서 이 주소로 오면 옛 앱 지역 쪽을 그리지 않고 그 파일을 새로 읽는다
+// (크롤러와 사람이 같은 쪽을 보게 · scripts/prerender.mjs 도 이 지역은 덮지 않는다).
+const STATIC_REGIONS = new Set(['busan']);
 
 export default function RegionPage() {
   const { regionId } = useParams<{ regionId: string }>();
@@ -43,6 +46,11 @@ export default function RegionPage() {
   // 존재하지 않는 지역(구 URL)은 noindex 처리
   useRobots(!region);
 
+  const isStatic = !!region && STATIC_REGIONS.has(region.id);
+  useEffect(() => {
+    if (isStatic && region) window.location.replace(`/${region.id}/`);
+  }, [isStatic, region]);
+
   useEffect(() => {
     if (!region) return;
     const breadcrumb = {
@@ -60,6 +68,8 @@ export default function RegionPage() {
     document.head.appendChild(script);
     return () => { document.head.removeChild(script); };
   }, [region]);
+
+  if (isStatic) return null;
 
   if (!region) {
     return (
@@ -84,7 +94,7 @@ export default function RegionPage() {
       <div className="mb-8">
         {ad && (
           <p className="mb-2">
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span>
+            <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span>
           </p>
         )}
         <h1 className="mb-2">{region.name} 밤문화 가이드</h1>

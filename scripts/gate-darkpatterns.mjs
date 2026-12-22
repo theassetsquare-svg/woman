@@ -63,7 +63,7 @@ if (existsSync('dist')) {
   const files = walk('dist');
   for (const f of files) {
     const html = readFileSync(f, 'utf8');
-    const route = normRoute(f.replace(/^dist/, '').replace(/index\.html$/, '') || '/');
+    const route = normRoute(f.replace(/\\/g, '/').replace(/^dist/, '').replace(/index\.html$/, '') || '/');
     const is404 = /<title>페이지를 찾을 수 없습니다/.test(html);
     // 금지어
     for (const re of BANNED) if (re.test(html)) note(`[금지어] ${re.source} @ ${route}`);

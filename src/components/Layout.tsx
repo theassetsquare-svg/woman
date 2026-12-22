@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SITE_NOTICE } from '../data/siteNotice';
 import { Link, useLocation } from 'react-router-dom';
 import { regions, getRegionCount, getMainLink, venues } from '../data/venues';
 import { EngagementOverlay, PointsBadge } from './EngagementEngine';
@@ -145,7 +146,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="border-t border-white/10 pt-5 text-center text-xs text-slate-600">
-            &copy; {year} <span className="logo-text">놀쿨</span> NOLCOOL. 정보는 참고용이며, 정확한 정보는 각 업소에 직접 확인하시기 바랍니다.
+            &copy; {year} <span className="logo-text">놀쿨</span> NOLCOOL. {SITE_NOTICE}
           </div>
         </div>
       </footer>

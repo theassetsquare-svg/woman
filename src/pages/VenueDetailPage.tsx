@@ -176,7 +176,7 @@ export default function VenueDetailPage() {
         <div className="flex items-center gap-2 mb-3">
           <span className="venue-badge-night" data-cat={venue.category}>{catLabel}</span>
           <span className="venue-badge-open text-sm px-3 py-0.5">영업중</span>
-          {ad && <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">광고</span>}
+          {ad && <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span>}
         </div>
 
         <h1 className="text-2xl leading-tight mb-3">{venueLabel}</h1>

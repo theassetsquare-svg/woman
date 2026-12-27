@@ -923,6 +923,9 @@ export function SimpleMap({ venue }: { venue: Venue }) {
     'busan-asiad-night': { station: '온천장역', landmark: '허심청' },
   };
 
+  // 2026-12-27 — 대전 가게는 구가 서로 다르다(중구 · 동구 · 유성구). 둔산동 한 줄로 적으면 틀리므로 주소만 보인다
+  const addressOnly = venue.region === 'daejeon' && !venue.address.includes('둔산');
+
   const info = byVenue[venue.id] || landmarks[venue.region] || { station: `${venue.area}역`, landmark: `${venue.area} 중심가` };
 
   return (
@@ -935,12 +938,14 @@ export function SimpleMap({ venue }: { venue: Venue }) {
           </span>
           <div>
             <p className="text-sm font-bold text-[#111]">{venue.address}</p>
-            <p className="text-xs text-[#64748B] mt-0.5">{info.station} · {info.landmark} 인근</p>
+            {!addressOnly && <p className="text-xs text-[#64748B] mt-0.5">{info.station} · {info.landmark} 인근</p>}
           </div>
         </div>
         <div className="bg-white p-3 rounded-xl border border-[#E2E8F0]">
           <p className="text-xs text-[#64748B] font-medium leading-relaxed">
-            가까운 역은 {info.station}, 주요 랜드마크는 {info.landmark}입니다. 정확한 위치와 도착 방법은 방문 전 전화로 확인하세요.
+            {addressOnly
+              ? '지도 앱에 위 주소를 그대로 넣으면 건물을 찾기 쉽습니다. 영업 여부는 가기 전에 가게에 확인하세요.'
+              : `가까운 역은 ${info.station}, 주요 랜드마크는 ${info.landmark}입니다. 정확한 위치와 도착 방법은 방문 전 전화로 확인하세요.`}
           </p>
         </div>
       </div>

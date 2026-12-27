@@ -10,8 +10,8 @@ const TOTAL = venues.length + staticVenueLinks.length;
 
 export default function VenueListPage() {
   useOgMeta({
-    title: `전국 나이트·클럽·라운지 ${TOTAL}곳 — 지역별 필터 검색`,
-    description: `강남부터 울산까지 현장 검증한 업소만 모았습니다. 지역·분위기·실장·카테고리로 걸러 오늘 내게 딱 맞는 한 곳을 빠르게 고르세요.`,
+    title: `나이트·클럽 ${TOTAL}곳, 만날 시간으로 고르기`,
+    description: `강남에서 울산까지 가게 이름을 한 줄로 모았습니다. 동네와 업종으로 걸러 보고, 이른 저녁에 여는 곳과 자정이 지나야 붐비는 곳을 나눠 고르세요.`,
     image: '',
     url: '/venues',
   });

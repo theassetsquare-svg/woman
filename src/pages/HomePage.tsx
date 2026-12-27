@@ -14,8 +14,8 @@ export default function HomePage() {
   const premiumVenues = [getVenueById('ilsan-myeongwolgwan'), getVenueById('ilsan-room')].filter(Boolean);
 
   useOgMeta({
-    title: '놀쿨 — 한번 검색하면 밤문화 고민 끝나는 곳',
-    description: '나이트·클럽·라운지·룸·요정·호빠 103곳 현장 검증 완료. 실장 연락처부터 분위기·입장 절차까지 한눈에 비교하고 바로 예약하세요.',
+    title: '놀쿨 — 몇 시에 만날까? 시간으로 고르는 전국의 밤',
+    description: '초저녁에 여는 곳과 새벽까지 여는 곳, 금·토에만 여는 곳을 동네별로 나눠 놓았습니다. 막차 전에 나올지 첫차를 탈지부터 정하면 고르기 쉽습니다.',
     image: '',
     url: '',
     isHome: true,

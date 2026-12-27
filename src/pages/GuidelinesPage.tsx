@@ -3,8 +3,8 @@ import { useOgMeta } from '../hooks/useOgMeta';
 
 export default function GuidelinesPage() {
   useOgMeta({
-    title: '커뮤니티 가이드라인 — 건강한 밤문화 이야기',
-    description: '서로 존중하는 커뮤니티를 위한 가이드라인입니다. 욕설·허위정보·불법광고는 삭제되며, 건강한 밤문화 이야기만 남깁니다.',
+    title: '글쓰기 전에 읽는 약속, 이런 글은 지웁니다',
+    description: '욕설과 거짓 정보, 다른 사람을 괴롭히는 글은 지웁니다. 어떤 글이 괜찮고 어떤 글이 안 되는지, 신고는 어떻게 하는지 짧게 적었습니다. 서로 얼굴을 모르는 곳이라 더 조심해야 할 것도 함께 담았으니 먼저 읽어 주세요.',
     image: '/og/default.jpg',
     url: '/community/guidelines',
   });

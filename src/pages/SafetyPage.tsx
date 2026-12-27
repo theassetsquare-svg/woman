@@ -4,8 +4,8 @@ import { useOgMeta } from '../hooks/useOgMeta';
 
 export default function SafetyPage() {
   useOgMeta({
-    title: '안전 가이드 — 음주 계산기·긴급 연락처·막차 정보',
-    description: '즐거운 밤은 안전이 먼저. 혈중 알코올 음주 계산기, 24시 긴급 연락처, 대리운전·콜택시 번호까지 한 화면에 모았습니다. 집에 무사히 가는 법.',
+    title: '술 마신 밤, 집에 가기 전에 볼 번호와 계산기',
+    description: '몇 잔을 마셨는지 넣으면 언제쯤 깨는지 어림해 볼 수 있습니다. 경찰 112와 구급 119, 여성긴급전화 1366, 대리운전 번호를 한 화면에 모았습니다. 계산은 어림값이니 한 잔이라도 마셨다면 운전대는 잡지 마세요.',
     image: '/og/default.jpg',
     url: '/safety',
   });

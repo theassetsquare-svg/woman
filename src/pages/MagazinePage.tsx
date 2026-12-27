@@ -33,9 +33,8 @@ const articles = [
 
 export default function MagazinePage() {
   useOgMeta({
-    title: '매거진 — 밤문화 가이드 & 비교 분석',
-    description:
-      '강남 vs 홍대 비교, 나이트 초보 가이드, 룸과 요정 차이까지. 현장 기반 밤문화 매거진.',
+    title: '강남과 홍대 중 어디부터? 처음 가는 밤 읽을거리',
+    description: '강남이 맞을지 홍대가 맞을지, 나이트가 처음이면 무엇부터 아는 게 좋은지, 룸과 요정은 어떻게 다른지. 가기 전날 밤에 읽기 좋은 세 가지 이야기를 모았습니다. 마음에 드는 동네가 생기면 가게 목록으로 이어서 보세요.',
     image: '/og/default.jpg',
     url: '/magazine',
   });

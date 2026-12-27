@@ -26,8 +26,8 @@ const samplePosts = [
 
 export default function CommunityPage() {
   useOgMeta({
-    title: '커뮤니티 — 밤문화 후기·팁·파티모집',
-    description: '전국 밤문화 솔직 후기와 꿀팁, 파티 모집까지. 광고가 아니라 진짜 다녀온 사람들의 생생한 이야기를 여기서 먼저 확인하세요.',
+    title: '다녀온 이야기와 같이 갈 사람, 여기에 적어요',
+    description: '어디가 좋았는지, 누구와 가면 재밌는지 회원들이 적는 곳입니다. 가기 전에 궁금한 것을 물어봐도 되고, 다녀온 뒤에 한 줄 남겨도 됩니다. 처음이라면 지켜야 할 약속부터 읽고 편하게 글을 써 보세요.',
     image: '/og/default.jpg',
     url: '/community',
   });

@@ -63,8 +63,8 @@ export function useOgMeta({ title, description, image, url, isHome, imageAlt }: 
     setMeta('twitter:image', absImage);
 
     return () => {
-      const defaultTitle = '놀쿨 — 전국 나이트·클럽·라운지·룸·요정·호빠 TOP 103';
-      const defaultDesc = '놀쿨 — 전국 103곳 현장 검증. 실장 연락처부터 분위기까지 한눈에 비교';
+      const defaultTitle = '놀쿨 — 몇 시에 만날까? 시간으로 고르는 전국의 밤';
+      const defaultDesc = '초저녁에 여는 곳과 새벽까지 여는 곳, 금·토에만 여는 곳을 동네별로 나눠 놓았습니다. 막차 전에 나올지 첫차를 탈지부터 정하면 고르기 쉽습니다.';
       document.title = defaultTitle;
       setMeta('description', defaultDesc);
       setMeta('og:title', defaultTitle);

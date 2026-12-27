@@ -24,9 +24,8 @@ export default function MapPage() {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
 
   useOgMeta({
-    title: '지역별 업소 찾기 — 전국 나이트·클럽·라운지',
-    description:
-      '지역을 선택하면 해당 지역의 나이트, 클럽, 라운지, 룸, 요정 업소를 바로 확인된다.',
+    title: '오늘 만날 동네만 고르세요, 가까운 가게 찾기',
+    description: '서울과 경기, 부산, 대구, 광주, 대전까지 동네 이름을 누르면 그 동네 가게만 나옵니다. 약속 장소가 정해졌다면 가장 빠른 길입니다. 가게를 누르면 주소와 여는 시간, 예약할 때 물어볼 말로 이어집니다.',
     image: '/og/default.jpg',
     url: '/map',
   });

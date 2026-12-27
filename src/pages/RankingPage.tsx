@@ -44,9 +44,8 @@ export default function RankingPage() {
   const [filter, setFilter] = useState<CategoryFilter>('all');
 
   useOgMeta({
-    title: '인기 랭킹 TOP 20 — 전국 나이트·클럽·라운지',
-    description:
-      '전국 나이트, 클럽, 라운지, 룸, 요정 인기 랭킹 TOP 20. 실장 연결 가능 업소 우선 표시.',
+    title: '어디로 갈지 못 정한 밤, 스무 곳부터 훑어보기',
+    description: '나이트와 클럽, 라운지, 룸, 요정에서 스무 곳을 뽑아 한 줄로 놓았습니다. 동네와 업종을 보고 끌리는 이름을 누르면 가는 길과 여는 시간으로 이어집니다. 오늘 모이는 역에서 가까운 곳부터 좁혀 보세요.',
     image: '/og/default.jpg',
     url: '/ranking',
   });

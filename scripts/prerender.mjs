@@ -88,9 +88,9 @@ function para(text) {
 
 // meta 120~160자 보장 (실 토큰만 사용, 창작 0). 헤드가 페이지마다 달라 중복 없음.
 const META_PAD = [
-  '분위기와 위치, 영업시간, 실장 연결 방법을 현장 기준으로 정리했습니다.',
-  '방문 전 미리 비교해 오늘 갈 곳을 실패 없이 정하세요.',
-  '광고가 아닌 현장 확인 정보로 한곳에서 빠르게 살펴볼 수 있습니다.',
+  '가는 길과 여는 시간, 예약할 때 물어볼 말을 정리했습니다.',
+  '가기 전에 읽고 일행과 만날 시간을 정해 두세요.',
+  '확인되지 않은 시간은 그렇다고 적어 두었습니다.',
 ];
 function finalizeMeta(base, extras = []) {
   let s = String(base).trim().replace(/\s+/g, ' ');
@@ -303,8 +303,8 @@ const categoryPages = [
 // Home
 {
   const desc = finalizeMeta(
-    '놀쿨 — 전국 나이트·클럽·라운지·룸·요정·호빠 ' + linkVenues.length + '곳 현장 검증 완료.',
-    ['실장 연락처·분위기·위치·영업시간까지 지역별로 한눈에 비교하고 오늘 갈 곳을 실패 없이 고르세요.']
+    '놀쿨에서 전국 나이트와 클럽, 라운지, 룸, 요정, 호빠 ' + linkVenues.length + '곳을 시간으로 고르세요.',
+    ['초저녁에 여는 곳과 새벽까지 여는 곳, 금·토에만 여는 곳을 동네별로 나눠 놓았습니다. 막차 전에 나올지 첫차를 탈지부터 정하면 고르기 쉽습니다.']
   );
   let html = template;
   html = html.replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${escAttr(desc)}"`);
@@ -319,13 +319,13 @@ const categoryPages = [
 // /venues
 {
   const desc = finalizeMeta(
-    '강남부터 울산까지 현장 검증한 업소만 모았습니다.',
-    ['지역·분위기·실장·카테고리로 걸러 오늘 내게 딱 맞는 한 곳을 빠르게 고르세요. 전국 ' + linkVenues.length + '곳을 비교할 수 있습니다.']
+    '강남에서 울산까지 가게 이름을 한 줄로 모았습니다. 동네와 업종으로 걸러 보고, 이른 저녁에 여는 곳과 자정이 지나야 붐비는 곳을 나눠 고르세요.',
+    ['여는 시간이 확인된 곳은 적어 두었고 나머지는 물어보라고 표시했습니다. 모두 ' + linkVenues.length + '곳입니다.']
   );
   writePage('/venues', generateHTML({
-    title: `전국 나이트·클럽·라운지 ${linkVenues.length}곳 — 지역별 필터 검색 | ${SITE_NAME}`,
+    title: `나이트·클럽 ${linkVenues.length}곳, 만날 시간으로 고르기`,
     description: desc, canonical: `${BASE}/venues`,
-    bodyHtml: guideBody('전체 업소 목록', '강남부터 울산까지 현장 검증한 전국 ' + linkVenues.length + '곳을 지역·분위기·실장·카테고리로 비교하세요.') + listLinks(linkVenues),
+    bodyHtml: guideBody('전체 업소 목록', '강남부터 울산까지 전국 ' + linkVenues.length + '곳을 지역·분위기·실장·카테고리로 비교하세요.') + listLinks(linkVenues),
   }));
   count++;
 }
@@ -342,7 +342,7 @@ for (const regionId of regions) {
   const name = getRegionName(regionId);
   const meta = regionMeta[regionId] || { title: `${name} 밤문화 가이드`, desc: `${name} 지역 밤문화 정보를 정리했습니다.` };
   const list = linkVenues.filter((v) => v.region === regionId);
-  const desc = finalizeMeta(meta.desc, [`${name} 지역 업소를 분위기·실장 연결·위치 기준으로 비교해 오늘 갈 곳을 정하세요.`]);
+  const desc = finalizeMeta(meta.desc, [`${name}에서 만날 역과 시간을 먼저 정하고 고르세요.`]);
   const breadcrumb = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -372,7 +372,7 @@ for (const m of catSrc.matchAll(/(\w+):\s*\{\s*label:\s*'[^']*',\s*plural:\s*'[^
 for (const cp of categoryPages) {
   const list = linkVenues.filter((v) => v.category === cp.key);
   const meta = catMeta[cp.key] || { title: `전국 ${cp.label}`, desc: `전국 ${cp.label} ${list.length}곳 현장 검증.` };
-  const desc = finalizeMeta(meta.desc, [`전국 ${cp.label} ${list.length}곳을 현장 검증 정보로 비교하고 실패 없는 한 곳을 고르세요.`]);
+  const desc = finalizeMeta(meta.desc, [`전국 ${cp.label} ${list.length}곳을 동네별로 나눠 놓았습니다.`]);
   writePage(cp.path, generateHTML({
     title: meta.title, description: desc, canonical: `${BASE}${cp.path}`,
     ogImage: `${BASE}/og/category-${cp.key}.jpg`,
@@ -383,37 +383,37 @@ for (const cp of categoryPages) {
 
 // Static guide pages
 const guides = [
-  { path: '/quiz', title: `밤문화 MBTI — 나에게 맞는 곳은 어디? | ${SITE_NAME}`, h1: '밤문화 MBTI',
-    base: '클럽? 라운지? 룸? 10개 질문이면 내 밤문화 유형이 나옵니다.',
-    extra: ['결과에 딱 맞는 업소 추천까지 — 1분이면 오늘 어디서 놀지가 정해집니다. 지금 바로 시작하세요.'],
+  { path: '/quiz', title: `클럽과 라운지, 나는 어느 쪽일까? 열 가지 물음`, h1: '밤문화 MBTI',
+    base: '시끄러운 게 좋은지 조용한 게 좋은지, 몇 시에 집에 가고 싶은지 열 번만 고르면 됩니다. 클럽과 나이트, 라운지, 룸 가운데 내게 맞는 쪽을 알려 주고, 그 답에 맞는 동네 가게 목록으로 이어집니다. 친구와 답을 견줘 보세요.',
+    extra: [],
     intro: '10개 질문으로 알아보는 나의 밤문화 유형. 클럽이 맞는지 라운지가 맞는지, 룸이 편한지 답만 고르면 성향이 나옵니다. 결과에 맞는 전국 업소까지 바로 추천해 드리니 오늘 어디서 놀지 1분이면 정해집니다.' },
-  { path: '/safety', title: `안전 가이드 — 음주 계산기·긴급 연락처 | ${SITE_NAME}`, h1: '안전 가이드',
-    base: '즐거운 밤은 안전이 먼저. 혈중 알코올 음주 계산기, 24시 긴급 연락처, 대리운전·콜택시 번호까지 한 화면에.',
-    extra: ['집에 무사히 돌아가는 방법을 미리 챙겨 두세요.'],
+  { path: '/safety', title: `술 마신 밤, 집에 가기 전에 볼 번호와 계산기`, h1: '안전 가이드',
+    base: '몇 잔을 마셨는지 넣으면 언제쯤 깨는지 어림해 볼 수 있습니다. 경찰 112와 구급 119, 여성긴급전화 1366, 대리운전 번호를 한 화면에 모았습니다. 계산은 어림값이니 한 잔이라도 마셨다면 운전대는 잡지 마세요.',
+    extra: [],
     intro: '즐거운 밤도 안전이 먼저입니다. 혈중 알코올 음주 계산기로 상태를 점검하고, 24시간 긴급 연락처와 대리운전·콜택시 번호를 한 화면에 모았습니다. 무리하지 않고 집까지 무사히 돌아가는 방법을 미리 챙겨 두세요.' },
-  { path: '/magazine', title: `매거진 — 밤문화 가이드 & 비교 분석 | ${SITE_NAME}`, h1: '매거진',
-    base: '강남 vs 홍대 어디부터 갈까? 나이트 초보 가이드, 룸과 요정의 차이까지.',
-    extra: ['현장에서 직접 겪은 사람이 정리한 밤문화 비교 매거진으로 감을 잡아 보세요.'],
+  { path: '/magazine', title: `강남과 홍대 중 어디부터? 처음 가는 밤 읽을거리`, h1: '매거진',
+    base: '강남이 맞을지 홍대가 맞을지, 나이트가 처음이면 무엇부터 아는 게 좋은지, 룸과 요정은 어떻게 다른지. 가기 전날 밤에 읽기 좋은 세 가지 이야기를 모았습니다. 마음에 드는 동네가 생기면 가게 목록으로 이어서 보세요.',
+    extra: [],
     intro: '현장 경험을 바탕으로 정리한 밤문화 가이드입니다. 강남과 홍대 중 어디부터 갈지, 나이트 초보가 알아둘 점, 룸과 요정의 차이까지 직접 다녀본 시선으로 비교하고 분석했습니다. 처음이라도 감을 잡고 움직일 수 있습니다.' },
-  { path: '/ranking', title: `인기 랭킹 TOP 20 — 전국 나이트·클럽·라운지 | ${SITE_NAME}`, h1: '인기 랭킹 TOP 20',
-    base: '전국 나이트·클럽·라운지·룸·요정 인기 랭킹 TOP 20.',
-    extra: ['실장 연결이 되는 업소를 우선으로, 지금 가장 많이 찾는 곳을 순위로 확인하세요.'],
+  { path: '/ranking', title: `어디로 갈지 못 정한 밤, 스무 곳부터 훑어보기`, h1: '인기 랭킹 TOP 20',
+    base: '나이트와 클럽, 라운지, 룸, 요정에서 스무 곳을 뽑아 한 줄로 놓았습니다. 동네와 업종을 보고 끌리는 이름을 누르면 가는 길과 여는 시간으로 이어집니다. 오늘 모이는 역에서 가까운 곳부터 좁혀 보세요.',
+    extra: [],
     intro: '실장 연결이 가능한 업소를 우선으로, 전국 나이트·클럽·라운지·룸·요정 인기 업소를 순위로 정리했습니다. 지금 가장 많이 찾는 곳이 어디인지 한눈에 비교하고, 마음에 드는 업소의 상세 정보와 연락 방법까지 바로 확인하세요.' },
-  { path: '/events', title: `이벤트 캘린더 — 전국 밤문화 일정 | ${SITE_NAME}`, h1: '이벤트 캘린더',
-    base: '금요 나이트 피크타임, 토요 클럽 DJ 파티, 평일 이벤트까지.',
-    extra: ['전국 밤문화 일정을 한눈에 모아 오늘 어디서 놀지 바로 정하세요.'],
+  { path: '/events', title: `금요일과 토요일, 밤은 언제부터 달아오를까`, h1: '이벤트 캘린더',
+    base: '요일마다 밤이 어떻게 다른지 달력으로 봅니다. 금요일과 토요일에 사람이 모이는 때, 평일에 한가하게 놀기 좋은 때를 견줘 보고 약속 날짜를 고르세요. 가게마다 여는 날이 다르니 출발 전에 한 번 더 물어보세요.',
+    extra: [],
     intro: '금요 나이트 피크타임, 토요 클럽 DJ 파티, 평일 이벤트까지 전국 밤문화 주요 일정을 한눈에 모았습니다. 요일과 시간대별로 분위기가 어떻게 달라지는지 미리 확인하고, 오늘 어디서 놀지 동선을 짜는 데 활용하세요.' },
-  { path: '/map', title: `지역별 업소 찾기 — 전국 나이트·클럽·라운지 | ${SITE_NAME}`, h1: '지역별 업소 찾기',
-    base: '지역만 고르면 끝. 전국 나이트·클럽·라운지·룸·요정을 지도에서 한눈에.',
-    extra: ['내 근처 오늘 갈 곳을 바로 찾아 확인하세요.'],
+  { path: '/map', title: `오늘 만날 동네만 고르세요, 가까운 가게 찾기`, h1: '지역별 업소 찾기',
+    base: '서울과 경기, 부산, 대구, 광주, 대전까지 동네 이름을 누르면 그 동네 가게만 나옵니다. 약속 장소가 정해졌다면 가장 빠른 길입니다. 가게를 누르면 주소와 여는 시간, 예약할 때 물어볼 말로 이어집니다.',
+    extra: [],
     intro: '지역만 고르면 끝입니다. 전국 나이트·클럽·라운지·룸·요정을 지역별로 모아 두어, 내 주변이나 가려는 동네의 업소를 빠르게 찾을 수 있습니다. 각 업소의 분위기와 실장 연결 방법, 위치까지 한 번에 확인하고 오늘 갈 곳을 정하세요.' },
-  { path: '/community', title: `커뮤니티 — 밤문화 후기·팁·파티모집 | ${SITE_NAME}`, h1: '커뮤니티',
-    base: '전국 밤문화 솔직 후기와 꿀팁, 파티 모집까지.',
-    extra: ['광고가 아니라 진짜 다녀온 사람들의 생생한 이야기를 여기서 먼저 확인하세요.'],
+  { path: '/community', title: `다녀온 이야기와 같이 갈 사람, 여기에 적어요`, h1: '커뮤니티',
+    base: '어디가 좋았는지, 누구와 가면 재밌는지 회원들이 적는 곳입니다. 가기 전에 궁금한 것을 물어봐도 되고, 다녀온 뒤에 한 줄 남겨도 됩니다. 처음이라면 지켜야 할 약속부터 읽고 편하게 글을 써 보세요.',
+    extra: [],
     intro: '전국 밤문화 솔직 후기와 꿀팁, 파티 모집까지 진짜 경험한 사람들의 이야기를 나누는 공간입니다. 광고가 아니라 실제로 다녀온 사람들의 생생한 코멘트를 먼저 확인하고, 궁금한 점이 있으면 편하게 물어보세요.' },
-  { path: '/community/guidelines', title: `커뮤니티 가이드라인 — 건강한 밤문화 이야기 | ${SITE_NAME}`, h1: '커뮤니티 가이드라인',
-    base: '서로 존중하는 커뮤니티를 위한 가이드라인입니다.',
-    extra: ['욕설·허위정보·불법광고는 삭제되며, 건강한 밤문화 이야기만 남깁니다. 함께 지켜 주세요.'],
+  { path: '/community/guidelines', title: `글쓰기 전에 읽는 약속, 이런 글은 지웁니다`, h1: '커뮤니티 가이드라인',
+    base: '욕설과 거짓 정보, 다른 사람을 괴롭히는 글은 지웁니다. 어떤 글이 괜찮고 어떤 글이 안 되는지, 신고는 어떻게 하는지 짧게 적었습니다. 서로 얼굴을 모르는 곳이라 더 조심해야 할 것도 함께 담았으니 먼저 읽어 주세요.',
+    extra: [],
     intro: '서로 존중하는 커뮤니티를 위한 가이드라인입니다. 욕설과 허위정보, 불법광고는 삭제되며 건강한 밤문화 이야기만 남깁니다. 모두가 편하게 정보를 나눌 수 있는 공간이 되도록 함께 지켜 주세요. 신고는 운영진이 빠르게 확인합니다.' },
 ];
 for (const g of guides) {
@@ -431,7 +431,7 @@ for (const v of venues) {
   const title = `${v.keyword}${hook ? ' — ' + hook : ''}`;
   const c = CONTENT[v.id] || {};
   const description = finalizeMeta(desc0, [
-    `${v.keyword} 분위기와 위치, 영업시간, 실장 연결 방법을 현장 검증 정보로 정리했습니다.`,
+    `${v.keyword} 가는 길과 여는 시간, 예약할 때 물어볼 말을 정리했습니다.`,
     `방문 전 ${v.keyword} 정보를 확인하고 ${v.seoArea} ${CAT[v.category] || ''} 중에서 비교해 보세요.`,
   ]);
 

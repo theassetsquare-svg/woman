@@ -83,9 +83,8 @@ export default function EventsPage() {
   const today = now.getDate();
 
   useOgMeta({
-    title: '이벤트 캘린더 — 전국 밤문화 일정',
-    description:
-      '금요 나이트 피크타임, 토요 클럽 DJ 파티, 평일 이벤트까지. 전국 밤문화 일정을 한 번에.',
+    title: '금요일과 토요일, 밤은 언제부터 달아오를까',
+    description: '요일마다 밤이 어떻게 다른지 달력으로 봅니다. 금요일과 토요일에 사람이 모이는 때, 평일에 한가하게 놀기 좋은 때를 견줘 보고 약속 날짜를 고르세요. 가게마다 여는 날이 다르니 출발 전에 한 번 더 물어보세요.',
     image: '/og/default.jpg',
     url: '/events',
   });

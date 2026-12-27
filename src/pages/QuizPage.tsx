@@ -37,8 +37,8 @@ export default function QuizPage() {
   const [answers, setAnswers] = useState<number[]>([]);
 
   useOgMeta({
-    title: '밤문화 MBTI — 나에게 맞는 곳은 어디?',
-    description: '클럽? 라운지? 룸? 10개 질문이면 내 밤문화 유형이 나옵니다. 결과에 딱 맞는 업소 추천까지 — 1분이면 오늘 갈 곳이 정해집니다.',
+    title: '클럽과 라운지, 나는 어느 쪽일까? 열 가지 물음',
+    description: '시끄러운 게 좋은지 조용한 게 좋은지, 몇 시에 집에 가고 싶은지 열 번만 고르면 됩니다. 클럽과 나이트, 라운지, 룸 가운데 내게 맞는 쪽을 알려 주고, 그 답에 맞는 동네 가게 목록으로 이어집니다. 친구와 답을 견줘 보세요.',
     image: '/og/default.jpg',
     url: '/quiz',
   });

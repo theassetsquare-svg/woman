@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { venues, getVenueLabel, getMainLink } from '../data/venues';
 import { useOgMeta } from '../hooks/useOgMeta';
 import { venuePath } from '../utils/slug';
+import { hoursLabel } from '../components/HookingWidgets';
 
 const MAIN = getMainLink();
 
@@ -63,12 +64,12 @@ export default function RankingPage() {
           홈
         </Link>
         <span className="mx-1">/</span>
-        <span className="text-[#111111] font-semibold">랭킹</span>
+        <span className="text-[#111111] font-semibold">스무 곳</span>
       </nav>
 
-      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">인기 랭킹 TOP 20</h1>
+      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">처음 고를 때 훑어볼 스무 곳</h1>
       <p className="text-base text-[#333333] leading-relaxed mb-6">
-        실장 연결 가능 업소를 우선으로, 전국 인기 업소를 한 번에.
+        순위가 아닙니다. 담당 연락처가 있는 곳을 먼저 놓고, 그다음은 서울부터 동네 차례로 놓았습니다. 업종 단추를 누르면 그 업종만 남습니다.
       </p>
 
       {/* Filter buttons */}
@@ -88,7 +89,7 @@ export default function RankingPage() {
         ))}
       </div>
 
-      {/* Ranking list */}
+      {/* 목록 */}
       <div className="space-y-3 mb-8">
         {filtered.map((venue, idx) => {
           const rank = idx + 1;
@@ -101,12 +102,12 @@ export default function RankingPage() {
               rel="noopener noreferrer"
               className="flex items-center gap-3 p-4 bg-white border-2 border-rosegold rounded-xl hover:border-accent transition-colors"
             >
-              {/* Rank badge */}
+              {/* 차례 번호 */}
               <div
                 className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full font-black text-sm"
                 style={{
-                  backgroundColor: rank <= 3 ? '#D4A574' : '#F5EDE4',
-                  color: rank <= 3 ? '#fff' : '#333',
+                  backgroundColor: '#F5EDE4',
+                  color: '#333',
                 }}
               >
                 {rank}
@@ -120,12 +121,12 @@ export default function RankingPage() {
                   </span>
                   {isContact && (
                     <span className="flex-shrink-0 text-xs font-bold text-white bg-accent px-1.5 py-0.5 rounded-full">
-                      실장연결
+                      담당 있음
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-[#555555]">
-                  {venue.area} · {categoryLabels[venue.category || 'night'] || '나이트'}
+                  {venue.area} · {categoryLabels[venue.category || 'night'] || '나이트'} · {hoursLabel(venue.hours)}
                 </p>
               </div>
             </Link>
@@ -134,7 +135,7 @@ export default function RankingPage() {
 
         {filtered.length === 0 && (
           <p className="text-center text-sm text-[#555555] py-8">
-            해당 카테고리에 랭킹 업소가 없습니다.
+            스무 곳 가운데 이 업종은 없습니다. 전체 목록에서 찾아보세요.
           </p>
         )}
       </div>
@@ -147,8 +148,8 @@ export default function RankingPage() {
           rel="noopener noreferrer"
           className="main-hook-banner inline-block text-center px-6 py-3"
         >
-          <p className="font-black text-base mb-1">실제 리뷰 데이터 기반 랭킹</p>
-          <p className="text-sm opacity-80">놀쿨에서 확인 →</p>
+          <p className="font-black text-base mb-1">전국 가게를 동네별로 보기</p>
+          <p className="text-sm opacity-80">놀쿨에서 보기 →</p>
         </a>
       </div>
     </div>

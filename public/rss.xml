@@ -1,169 +1,581 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>호빠 디렉토리 — 전국 호스트바 정보</title>
-    <link>https://ff.nolcool.com</link>
-    <description>전국 호빠 디렉토리 — 서울, 부산, 수원, 대전, 광주, 창원 영업중 호스트바 정보</description>
+    <title>놀쿨 — 시간으로 고르는 전국의 밤</title>
+    <link>https://ff.nolcool.com/</link>
+    <description>전국 나이트 · 클럽 · 라운지 · 룸 · 호빠의 주소와 여는 시각</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 27 Feb 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 20:00:00 +0900</lastBuildDate>
     <atom:link href="https://ff.nolcool.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <!-- Gangnam -->
     <item>
-      <title>강남호빠 보스턴 — 12년 전통이 증명한 퀄리티</title>
-      <link>https://ff.nolcool.com/gangnam/boston</link>
-      <description>12년 전통의 강남 대표 호빠. 정찰제 운영, 강남역 도보 5분.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/boston</guid>
+      <title>일산룸 — 저녁 6시, 회식은 몇 시에 옮길까</title>
+      <link>https://ff.nolcool.com/ilsan/room/</link>
+      <description>저녁을 먹고 옮기기 좋은 시간에 문을 엽니다. 일산룸은 마두역 가까이에 있고, 월요일부터 토요일까지 저녁 6시에 열어 새벽 5시에 닫습니다. 일요일은 쉽니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ilsan/room/</guid>
     </item>
     <item>
-      <title>강남호빠 아이(I) — 재방문율 업계 1위</title>
-      <link>https://ff.nolcool.com/gangnam/i</link>
-      <description>강남 업계 하이엔드 재방문율 1등. 17년 경력 VIP 전문.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/i</guid>
+      <title>해운대고구려 — 손님은 몇 시까지 모시면 될까</title>
+      <link>https://ff.nolcool.com/haeundae/goguryeo/</link>
+      <description>접대는 저녁 식사가 끝나는 시간에 맞춰야 매끄럽습니다. 해운대고구려는 해운대구 마린시티3로 23에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/haeundae/goguryeo/</guid>
     </item>
     <item>
-      <title>강남호빠 플러팅진혁 — 무한초이스 시스템의 원조</title>
-      <link>https://ff.nolcool.com/gangnam/flirting</link>
-      <description>강남 1등 호빠 무한초이스 시스템.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/flirting</guid>
+      <title>청담H2O나이트 — 저녁 6시, 퇴근보다 먼저 연다</title>
+      <link>https://ff.nolcool.com/cheongdam/h2o-night/</link>
+      <description>강남에서 이른 저녁부터 문을 여는 드문 홀입니다. 청담H2O나이트는 강남구 영동대로 737 호텔 지하 1층에 있고, 저녁 6시에 열어 새벽 5시에 닫습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheongdam/h2o-night/</guid>
     </item>
     <item>
-      <title>강남호빠 블랙홀 — 어게인 DNA 프리미엄</title>
-      <link>https://ff.nolcool.com/gangnam/blackhole</link>
-      <description>어게인팀 합류 강남 프리미엄 호빠. 역삼동.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/blackhole</guid>
-    </item>
-    <!-- Geondae -->
-    <item>
-      <title>건대호빠 W클럽 — 건대 10년 생존의 이유</title>
-      <link>https://ff.nolcool.com/geondae/wclub</link>
-      <description>10년간 건대에서 자리잡은 대표 호빠.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/geondae/wclub</guid>
-    </item>
-    <!-- Jangan -->
-    <item>
-      <title>장안동호빠 빈이 — 10년 베테랑 운영</title>
-      <link>https://ff.nolcool.com/jangan/bini</link>
-      <description>장안동 10년 베테랑 운영 호빠.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/jangan/bini</guid>
+      <title>강남줄리아나나이트 — 몇 시에 여는지 먼저 물어야 한다</title>
+      <link>https://ff.nolcool.com/gangnam/juliana-night/</link>
+      <description>여는 시간이 아직 확인되지 않아 전화 한 통이 먼저입니다. 강남줄리아나나이트는 강남구 논현로 736 파티오7 호텔 지하 1층에 있습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/juliana-night/</guid>
     </item>
     <item>
-      <title>장안동호빠 큐브 — 100명+ 출근 무제한 초이스</title>
-      <link>https://ff.nolcool.com/jangan/cube</link>
-      <description>장안동 여성전용 클럽. 100명 이상 출근, 무제한 초이스 시스템.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/jangan/cube</guid>
+      <title>상봉동한국관나이트 — 열두 시간 내내 불이 켜져 있다</title>
+      <link>https://ff.nolcool.com/seoul-etc/sangbong-hankukgwan-night/</link>
+      <description>저녁 6시부터 다음 날 새벽 6시까지입니다. 상봉동한국관나이트는 중랑구 망우로 326 2층에 있고, 저녁 6시에 열어 새벽 6시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/sangbong-hankukgwan-night/</guid>
     </item>
     <item>
-      <title>장안동호빠 빵빵 — 장안동 프리미엄 선택지</title>
-      <link>https://ff.nolcool.com/jangan/bbangbbang</link>
-      <description>장안동 프리미엄 호빠. 트렌디한 분위기와 퀄리티 선수진.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/jangan/bbangbbang</guid>
-    </item>
-    <!-- Busan -->
-    <item>
-      <title>해운대호빠 미슐랭 — 부산 에이스 TOP5 집결</title>
-      <link>https://ff.nolcool.com/busan/michelin</link>
-      <description>부산 최고의 에이스 선수진 보유. 마린시티 프리미엄.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/michelin</guid>
+      <title>수유샴푸나이트 — 저녁 먹고 나면 몇 시쯤이 좋을까</title>
+      <link>https://ff.nolcool.com/seoul-etc/suyu-shampoo-night/</link>
+      <description>수유역 먹자골목에서 저녁을 먹고 걸어오는 분이 많습니다. 수유샴푸나이트는 강북구 도봉로 308 지하 1~2층에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/suyu-shampoo-night/</guid>
     </item>
     <item>
-      <title>해운대호빠 큐(Q) — 해변 도보 2분 프리미엄</title>
-      <link>https://ff.nolcool.com/busan/q</link>
-      <description>해운대 해변 도보 2분 프리미엄 호빠.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/q</guid>
+      <title>독산국빈관나이트 — 교대 근무 끝나고도 열려 있을까</title>
+      <link>https://ff.nolcool.com/seoul-etc/doksan-gukbingwan-night/</link>
+      <description>일이 늦게 끝나는 날은 닫는 시간이 제일 궁금합니다. 독산국빈관나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/doksan-gukbingwan-night/</guid>
     </item>
     <item>
-      <title>해운대호빠 다비드바 — 해운대 여성전용 토킹바 원조</title>
-      <link>https://ff.nolcool.com/busan/david</link>
-      <description>해운대 No.1 여성전용 토킹 이벤트바.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/david</guid>
+      <title>강서나이트 — 평일 저녁에 가면 썰렁하지 않을까</title>
+      <link>https://ff.nolcool.com/seoul-etc/gangseo-night/</link>
+      <description>요일마다 다른 분위기가 걱정이라면 전화로 먼저 물어보세요. 강서나이트는 주소를 아직 확인하는 중입니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 일행과 만날 시간부터 맞춰 두세요. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/gangseo-night/</guid>
     </item>
     <item>
-      <title>부산호빠 아우라 — 선수 30명 상시 대기</title>
-      <link>https://ff.nolcool.com/busan/aura</link>
-      <description>부산 최대 규모 호스트바. 선수 30명+ 상시 대기.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/aura</guid>
+      <title>영등포터미널나이트 — 6시 칼퇴근하고 바로 들어간다</title>
+      <link>https://ff.nolcool.com/seoul-etc/yeongdeungpo-terminal-night/</link>
+      <description>영등포역에서 가까워 퇴근길에 들르기 좋습니다. 영등포터미널나이트는 영등포구 영중로8길 6 성남빌딩에 있고, 저녁 6시에 열고 새벽 4시, 금·토는 5시에 닫습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/yeongdeungpo-terminal-night/</guid>
     </item>
     <item>
-      <title>부산호빠 맨즈 — 광안리 독점, 40명 대기</title>
-      <link>https://ff.nolcool.com/busan/menz</link>
-      <description>광안리 독점 호빠. 선수 40명 대기.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/menz</guid>
+      <title>노원호박나이트 — 8시 전에 도착하면 어디서 기다릴까</title>
+      <link>https://ff.nolcool.com/nowon/hobak-night/</link>
+      <description>문은 저녁 8시에 열립니다. 그 전에 저녁부터 드세요. 노원호박나이트는 노원구 노해로 456에 있고, 저녁 8시에 열어 새벽 5시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/nowon/hobak-night/</guid>
     </item>
     <item>
-      <title>부산호빠 더블유(W) — 부산 최장수 운영</title>
-      <link>https://ff.nolcool.com/busan/w</link>
-      <description>부산 최장수 운영. 선수 최다 보유.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/w</guid>
+      <title>노원스타나이트 — 이번 주말에 열까, 전화부터 하자</title>
+      <link>https://ff.nolcool.com/nowon/star-night/</link>
+      <description>여는 날과 시간이 확인되지 않아 물어보고 가는 게 먼저입니다. 노원스타나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/nowon/star-night/</guid>
     </item>
     <item>
-      <title>부산호빠 더킹 — 무한 음료 포함, 부담 없는 선택</title>
-      <link>https://ff.nolcool.com/busan/theking</link>
-      <description>부담 없는 무한 음료 포함 시스템.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/theking</guid>
+      <title>길동찬스나이트 — 5시까지라면 막차는 잊어도 된다</title>
+      <link>https://ff.nolcool.com/seoul-etc/gildong-chance-night/</link>
+      <description>닫을 때쯤이면 첫차가 다닙니다. 길동찬스나이트는 강동구 천호대로 1135 지하 1층에 있고, 저녁 8시에 열어 새벽 5시에 닫습니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/gildong-chance-night/</guid>
     </item>
     <item>
-      <title>부산호빠 제이에스(JS) — 프라이빗 룸 완비</title>
-      <link>https://ff.nolcool.com/busan/js</link>
-      <description>깨끗한 시설 + 분리형 프라이빗 룸.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/js</guid>
+      <title>일산샴푸나이트 — 7시에 가면 너무 이른 걸까</title>
+      <link>https://ff.nolcool.com/ilsan/shampoo-night/</link>
+      <description>문은 7시에 열지만 사람은 조금 더 있어야 모입니다. 일산샴푸나이트는 고양시 일산동구 중앙로 1160에 있고, 저녁 7시에 열어 새벽 4시에 닫습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ilsan/shampoo-night/</guid>
     </item>
     <item>
-      <title>해운대호빠 미슐랭(지성) — MD 맞춤 큐레이션</title>
-      <link>https://ff.nolcool.com/busan/michelin-jisung</link>
-      <description>해운대 프리미엄 호빠. MD 지성 실장 맞춤 큐레이션.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/busan/michelin-jisung</guid>
-    </item>
-    <!-- Gyeonggi -->
-    <item>
-      <title>수원호빠 비스트 — 새벽 8시까지 논스톱</title>
-      <link>https://ff.nolcool.com/gyeonggi/suwon-beast</link>
-      <description>수원 인계동 최고의 호스트바. 새벽 8시까지 영업.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gyeonggi/suwon-beast</guid>
+      <title>일산물나이트 — 요즘 몇 시에 문을 여는지 묻자</title>
+      <link>https://ff.nolcool.com/ilsan/mul-night/</link>
+      <description>대화역 쪽 홀로 알려졌지만 시간은 아직 확인 중입니다. 일산물나이트는 고양시 일산서구에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ilsan/mul-night/</guid>
     </item>
     <item>
-      <title>수원호빠 메이드 — 신축 최대 규모</title>
-      <link>https://ff.nolcool.com/gyeonggi/suwon-maid</link>
-      <description>신규 오픈 최고 시설. 수원 인계동 최대 규모.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gyeonggi/suwon-maid</guid>
+      <title>파주야당스카이돔나이트 — 금요일엔 한 시간 더 논다</title>
+      <link>https://ff.nolcool.com/paju/skydome-night/</link>
+      <description>평일과 주말에 닫는 시간이 다릅니다. 파주야당스카이돔나이트는 파주시 소리천로 25에 있고, 저녁 7시에 열고 새벽 3시 30분, 금·토는 4시 30분에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/paju/skydome-night/</guid>
     </item>
     <item>
-      <title>수원호빠 플레이 가라오케 — 오전 11시까지</title>
-      <link>https://ff.nolcool.com/gyeonggi/suwon-play</link>
-      <description>인계동 프리미엄 가라오케. 오전 11시까지 영업.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gyeonggi/suwon-play</guid>
+      <title>화정한국관나이트 — 몇 시에 갈지 전화로 정하자</title>
+      <link>https://ff.nolcool.com/hwajung/hankukgwan-night/</link>
+      <description>화정역에서 만나기로 했다면 여는 시간부터 물어보세요. 화정한국관나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/hwajung/hankukgwan-night/</guid>
     </item>
     <item>
-      <title>수원호빠 라스베가스 — 인계동 화려한 연출</title>
-      <link>https://ff.nolcool.com/gyeonggi/suwon-lasvegas</link>
-      <description>화려한 분위기의 인계동 호빠. 부담 없이 즐기기 좋은 곳.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gyeonggi/suwon-lasvegas</guid>
-    </item>
-    <!-- Daejeon -->
-    <item>
-      <title>대전호빠 이클립스 — 대전 독보적 1위</title>
-      <link>https://ff.nolcool.com/daejeon/eclipse</link>
-      <description>대전 독보적 1위 호빠. 둔산동 중심가 프리미엄.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/eclipse</guid>
+      <title>김포호박나이트 — 새벽 4시, 골드라인은 끊긴 뒤다</title>
+      <link>https://ff.nolcool.com/gimpo/hobak-night/</link>
+      <description>닫는 시간까지 놀면 전철은 이미 없습니다. 김포호박나이트는 김포한강9로75번길 38에 있고, 저녁 7시에 열어 새벽 4시에 닫습니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gimpo/hobak-night/</guid>
     </item>
     <item>
-      <title>대전호빠 톰바 — 유성 봉명동 젊은 에너지</title>
-      <link>https://ff.nolcool.com/daejeon/tombar</link>
-      <description>대전 1등 호빠. 유성 봉명동, 최고 선수진 보유.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/tombar</guid>
+      <title>김포썸나이트 — 호박이 꽉 찬 날 옆집은 몇 시까지</title>
+      <link>https://ff.nolcool.com/gimpo/sseom-night/</link>
+      <description>같은 건물 두 가게를 놓고 시간으로 고르는 분이 많습니다. 김포썸나이트는 김포한강9로75번길 38 지하 1·2층에 있습니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gimpo/sseom-night/</guid>
     </item>
-    <!-- Gwangju -->
     <item>
-      <title>광주호빠 W — 호남권 유일 상무지구 대표</title>
-      <link>https://ff.nolcool.com/gwangju/w</link>
-      <description>광주 상무지구 대표 호빠. 호남권 유일 선택지.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/w</guid>
+      <title>구리호박나이트 — 여는 시간 모르고 갔다간 헛걸음</title>
+      <link>https://ff.nolcool.com/guri/hobak-night/</link>
+      <description>시간이 확인되지 않은 곳이라 출발 전 전화가 먼저입니다. 구리호박나이트는 구리시 안골로 105 은산빌딩 지하 1층에 있습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/guri/hobak-night/</guid>
     </item>
-    <!-- Changwon -->
     <item>
-      <title>창원호빠 어벤져스 — 1인 TC 시스템, 부담 없는 시작</title>
-      <link>https://ff.nolcool.com/changwon/avengers</link>
-      <description>창원 1등 호빠. 1인 TC 시스템으로 부담 없이 시작.</description>
-      <guid isPermaLink="true">https://ff.nolcool.com/changwon/avengers</guid>
+      <title>의정부한국관나이트 — 금·토 새벽 5시까지 버텨 볼까</title>
+      <link>https://ff.nolcool.com/uijeongbu/hankukgwan-night/</link>
+      <description>주말에는 평일보다 한 시간 더 엽니다. 의정부한국관나이트는 의정부동 157-7에 있고, 저녁 7시에 열고 새벽 4시, 금·토는 5시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/uijeongbu/hankukgwan-night/</guid>
+    </item>
+    <item>
+      <title>수원찬스돔나이트 — 인계동에서 1차 끝내면 딱 8시</title>
+      <link>https://ff.nolcool.com/suwon/chancedom-night/</link>
+      <description>저녁 8시에 여니 먼저 밥부터 먹고 옮기면 됩니다. 수원찬스돔나이트는 수원시 권선구 권선로 673에 있고, 저녁 8시에 열어 새벽 5시에 닫습니다. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/suwon/chancedom-night/</guid>
+    </item>
+    <item>
+      <title>수원코리아나이트 — 새벽 3시면 닫는다, 서두르자</title>
+      <link>https://ff.nolcool.com/suwon/korea-night/</link>
+      <description>평일에 늦게 도착하면 금방 끝납니다. 수원코리아나이트는 수원시 팔달구 경수대로 430에 있고, 저녁 7시에 열고 새벽 3시, 금·토는 4시에 닫습니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/suwon/korea-night/</guid>
+    </item>
+    <item>
+      <title>오산호박나이트 — 1호선 막차와 시간을 맞춰 보면</title>
+      <link>https://ff.nolcool.com/osan/hobak-night/</link>
+      <description>여는 시간은 확인 중이라 돌아올 막차부터 봐 두세요. 오산호박나이트는 오산시 성호대로 130 중앙상가에 있습니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/osan/hobak-night/</guid>
+    </item>
+    <item>
+      <title>성남국빈관나이트 — 토요일은 해 뜰 때까지 이어진다</title>
+      <link>https://ff.nolcool.com/seongnam/gukbingwan-night/</link>
+      <description>금요일과 토요일은 새벽 6시에 닫습니다. 성남국빈관나이트는 성남시 중원구 성남동 2195에 있습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 술을 마신다면 차는 두고 오세요. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seongnam/gukbingwan-night/</guid>
+    </item>
+    <item>
+      <title>인덕원국빈관나이트 — 회식 끝나는 7시에 연다</title>
+      <link>https://ff.nolcool.com/indeogwon/gukbingwan-night/</link>
+      <description>인덕원역에서 밥을 먹고 바로 옮기기 좋은 시간에 엽니다. 인덕원국빈관나이트는 안양시 동안구 흥안대로 524 삼우프라자 지하1층에 있고, 저녁 7시에 열어 새벽 5시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/indeogwon/gukbingwan-night/</guid>
+    </item>
+    <item>
+      <title>분당퐁퐁나이트 — 판교에서 야근하고 가도 될까</title>
+      <link>https://ff.nolcool.com/bundang/pongpong-night/</link>
+      <description>늦게 끝난 날에는 몇 시까지 받는지가 먼저입니다. 분당퐁퐁나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/bundang/pongpong-night/</guid>
+    </item>
+    <item>
+      <title>평택호박나이트 — 평택역 도착 시간부터 정해 두자</title>
+      <link>https://ff.nolcool.com/pyeongtaek/hobak-night/</link>
+      <description>기차로 온다면 역에서 가까운 곳이라 시간 맞추기가 쉽습니다. 평택호박나이트는 평택시 중앙로 16에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/pyeongtaek/hobak-night/</guid>
+    </item>
+    <item>
+      <title>인천아라비안나이트 — 평일 새벽 4시, 주말은 5시</title>
+      <link>https://ff.nolcool.com/incheon/arabian-night/</link>
+      <description>요일에 따라 한 시간이 다릅니다. 인천아라비안나이트는 계양구 도두리로 14 맘모스빌딩 4~7층에 있고, 저녁 7시에 열고 새벽 4시, 금·토는 5시에 닫습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/incheon/arabian-night/</guid>
+    </item>
+    <item>
+      <title>부천메리트나이트 — 7시부터 다섯 시까지, 언제 갈까</title>
+      <link>https://ff.nolcool.com/bucheon/merit-night/</link>
+      <description>열 시간을 여는 곳이라 도착 시간을 고를 수 있습니다. 부천메리트나이트는 원미구 상동 다승프라자 7층에 있고, 저녁 7시에 열어 새벽 5시에 닫습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/bucheon/merit-night/</guid>
+    </item>
+    <item>
+      <title>부천고래나이트 — 8시에 맞춰 신중동역에서 만나자</title>
+      <link>https://ff.nolcool.com/bucheon/gorae-night/</link>
+      <description>문은 저녁 8시에 열고 새벽 4시에 닫습니다. 부천고래나이트는 부천시 원미구 중동로248번길 105에 있습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/bucheon/gorae-night/</guid>
+    </item>
+    <item>
+      <title>안산히트나이트 — 상록수역에서 몇 시에 모일까</title>
+      <link>https://ff.nolcool.com/ansan/hit-night/</link>
+      <description>여는 시간이 확인되지 않아 모이는 시간은 넉넉히 잡으세요. 안산히트나이트는 안산시 상록구 상록수로 34 지층에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ansan/hit-night/</guid>
+    </item>
+    <item>
+      <title>천안스타돔나이트 — 두 곳 다 8시라면 어디부터</title>
+      <link>https://ff.nolcool.com/cheonan/stardom-night/</link>
+      <description>천안 두 나이트는 여닫는 시간이 같습니다. 천안스타돔나이트는 천안시 서북구 성정공원1길 21에 있고, 저녁 8시에 열어 새벽 5시에 닫습니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheonan/stardom-night/</guid>
+    </item>
+    <item>
+      <title>천안코리아나이트 — 새벽 5시, 첫 전철까지 얼마나</title>
+      <link>https://ff.nolcool.com/cheonan/korea-night/</link>
+      <description>닫는 시간까지 놀면 1호선 첫차가 가깝습니다. 천안코리아나이트는 천안시 서북구 차돌들길 7에 있고, 저녁 8시에 열어 새벽 5시에 닫습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheonan/korea-night/</guid>
+    </item>
+    <item>
+      <title>대전세븐나이트 — 저녁 6시부터 문이 열려 있다</title>
+      <link>https://ff.nolcool.com/daejeon/seven-night/</link>
+      <description>대전에서 이른 저녁에 갈 수 있는 홀입니다. 대전세븐나이트는 중구 당디로 112에 있고, 저녁 6시에 열어 새벽 5시에 닫습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/seven-night/</guid>
+    </item>
+    <item>
+      <title>대전원나이트 — 평일엔 두 시 반이면 끝난다</title>
+      <link>https://ff.nolcool.com/daejeon/won-night/</link>
+      <description>늦게 도착하면 놀 시간이 얼마 없습니다. 대전원나이트는 동구 동서대로1683번길 76-8에 있고, 저녁 8시에 열고 새벽 2시 30분, 금·토는 3시 30분에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/won-night/</guid>
+    </item>
+    <item>
+      <title>대전봉명나이트 — 유성온천에서 놀다 몇 시에 갈까</title>
+      <link>https://ff.nolcool.com/daejeon/bongmyeong-night/</link>
+      <description>저녁 7시부터 새벽 5시까지라 여유 있게 움직여도 됩니다. 대전봉명나이트는 유성구 봉명동 552-1에 있고, 저녁 7시에 열어 새벽 5시에 닫습니다. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/bongmyeong-night/</guid>
+    </item>
+    <item>
+      <title>대전한국관나이트 — 시장 문 닫을 무렵이면 열까</title>
+      <link>https://ff.nolcool.com/daejeon/hankukgwan-night/</link>
+      <description>여는 시간이 확인되지 않아 가기 전에 물어봐야 합니다. 대전한국관나이트는 중구 오류동 154-4에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/hankukgwan-night/</guid>
+    </item>
+    <item>
+      <title>청주호박나이트 — 7시와 11시, 분위기가 같을까</title>
+      <link>https://ff.nolcool.com/cheongju/hobak-night/</link>
+      <description>저녁 7시에 열어 새벽 5시에 닫으니 시간대를 고를 수 있습니다. 청주호박나이트는 청주시 청원구 향군로15번길 9에 있습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheongju/hobak-night/</guid>
+    </item>
+    <item>
+      <title>서산호박나이트 — 새벽 2시에 닫는 날을 조심하자</title>
+      <link>https://ff.nolcool.com/seosan/hobak-night/</link>
+      <description>평일은 일찍 끝나니 주말과 나눠 생각하세요. 서산호박나이트는 서산시 읍내1로 35 서부상가 지하 1층 101호에 있고, 저녁 7시에 열고 새벽 2시, 금·토는 4시에 닫습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seosan/hobak-night/</guid>
+    </item>
+    <item>
+      <title>대구한국관나이트 — 수성못 산책하고 가면 몇 시</title>
+      <link>https://ff.nolcool.com/daegu/hankukgwan-night/</link>
+      <description>저녁 7시에 여니 산책하고 밥 먹고 와도 넉넉합니다. 대구한국관나이트는 수성구 청수로 123에 있고, 저녁 7시에 열어 새벽 4시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daegu/hankukgwan-night/</guid>
+    </item>
+    <item>
+      <title>대구호박나이트 — 주말엔 네 시 반까지 불을 켠다</title>
+      <link>https://ff.nolcool.com/daegu/hobak-night/</link>
+      <description>평일보다 두 시간 더 늦게 닫습니다. 대구호박나이트는 북구 칠곡중앙대로 435 지하 1층에 있고, 저녁 8시에 열고 새벽 2시 30분, 금·토는 4시 30분에 닫습니다. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daegu/hobak-night/</guid>
+    </item>
+    <item>
+      <title>대구바밤바나이트 — 퇴근 시간 달구벌대로는 피하자</title>
+      <link>https://ff.nolcool.com/daegu/babamba-night/</link>
+      <description>큰길가라 막히는 시간을 피해 움직이는 편이 낫습니다. 대구바밤바나이트는 달구벌대로 1910에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daegu/babamba-night/</guid>
+    </item>
+    <item>
+      <title>대구토토가나이트 — 영대병원역 막차 시간도 챙기자</title>
+      <link>https://ff.nolcool.com/daegu/totoga-night/</link>
+      <description>지하철로 간다면 돌아올 시간을 먼저 봐 두세요. 대구토토가나이트는 남구 이천로 13에 있습니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daegu/totoga-night/</guid>
+    </item>
+    <item>
+      <title>구미호박나이트 — 공단 퇴근 버스 타고 바로 갈까</title>
+      <link>https://ff.nolcool.com/gumi/hobak-night/</link>
+      <description>일 끝나고 바로 가는 날이 많아 여는 시간부터 물어봐야 합니다. 구미호박나이트는 구미시 산업로 242에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gumi/hobak-night/</guid>
+    </item>
+    <item>
+      <title>부산아시아드나이트 — 온천 마치고 7시면 딱 맞는다</title>
+      <link>https://ff.nolcool.com/busan/asiad-night/</link>
+      <description>온천장에서 목욕하고 나오면 문 여는 시간입니다. 부산아시아드나이트는 동래구 온천장로107번길 32에 있고, 저녁 7시에 열어 새벽 5시에 닫습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/busan/asiad-night/</guid>
+    </item>
+    <item>
+      <title>울산뉴월드나이트 — 삼산동 저녁은 몇 시에 붐빌까</title>
+      <link>https://ff.nolcool.com/ulsan/newworld-night/</link>
+      <description>주변 식당이 끝나는 시간에 사람이 옮겨 옵니다. 울산뉴월드나이트는 남구 삼산로 375 1층에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ulsan/newworld-night/</guid>
+    </item>
+    <item>
+      <title>울산챔피언나이트 — 주말 삼산로 정체, 언제 풀릴까</title>
+      <link>https://ff.nolcool.com/ulsan/champion-night/</link>
+      <description>차로 간다면 붐비는 시간을 피하는 게 먼저입니다. 울산챔피언나이트는 남구 정동로 75 1층에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ulsan/champion-night/</guid>
+    </item>
+    <item>
+      <title>광주상무나이트 — 평일은 네 시, 토요일은 다섯 시</title>
+      <link>https://ff.nolcool.com/gwangju/sangmu-night/</link>
+      <description>요일에 따라 닫는 시간이 다릅니다. 광주상무나이트는 서구 상무번영로 30에 있고, 저녁 8시에 열고 새벽 4시, 금·토는 5시에 닫습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/sangmu-night/</guid>
+    </item>
+    <item>
+      <title>광주토토밤나이트 — 세 시에 끝나니 9시엔 앉자</title>
+      <link>https://ff.nolcool.com/gwangju/totobam-night/</link>
+      <description>평일에는 새벽 3시에 닫아 일찍 가는 편이 낫습니다. 광주토토밤나이트는 광산구 임방울대로800번길 39 4층에 있습니다. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/totobam-night/</guid>
+    </item>
+    <item>
+      <title>광주첨단엠파나이트 — 첨단에서 밤 약속 몇 시로 잡지</title>
+      <link>https://ff.nolcool.com/gwangju/cheomdan-empa-night/</link>
+      <description>여는 시간이 아직 확인되지 않았습니다. 광주첨단엠파나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/cheomdan-empa-night/</guid>
+    </item>
+    <item>
+      <title>광주MGM나이트 — 몇 시에 여는지 물어볼 말 세 가지</title>
+      <link>https://ff.nolcool.com/gwangju/mgm-night/</link>
+      <description>시간과 자리, 쉬는 날. 전화로 이 셋만 물어보면 됩니다. 광주MGM나이트는 광산구 우산동 1607-5에 있습니다. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/mgm-night/</guid>
+    </item>
+    <item>
+      <title>광주올나이트 — 이름은 올나이트, 정말 밤새 열까</title>
+      <link>https://ff.nolcool.com/gwangju/all-night/</link>
+      <description>평일은 새벽 4시, 금·토는 5시에 닫습니다. 광주올나이트는 서구 시청로50번길 21-4에 있습니다. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gwangju/all-night/</guid>
+    </item>
+    <item>
+      <title>제주나이트 — 비행기 도착하고 가도 늦지 않을까</title>
+      <link>https://ff.nolcool.com/jeju/night/</link>
+      <description>저녁 비행기로 내린 날에도 갈 수 있는지 궁금해하십니다. 제주나이트는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/jeju/night/</guid>
+    </item>
+    <item>
+      <title>강남클럽 레이스 — 금요일 자정과 새벽 두 시의 차이</title>
+      <link>https://ff.nolcool.com/gangnam/club-race/</link>
+      <description>언제 도착하느냐에 따라 줄도 분위기도 달라집니다. 강남클럽 레이스는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-race/</guid>
+    </item>
+    <item>
+      <title>강남클럽 사운드 — 신사역에서 밤 11시에 모인다면</title>
+      <link>https://ff.nolcool.com/gangnam/club-sound/</link>
+      <description>도산대로 쪽이라 신사역에서 만나면 편합니다. 강남클럽 사운드는 강남구 도산대로 114 지하에 있습니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-sound/</guid>
+    </item>
+    <item>
+      <title>강남클럽 Jack — 평일 밤에 가면 사람이 있을까</title>
+      <link>https://ff.nolcool.com/gangnam/club-jack/</link>
+      <description>평일은 한산한 날도 있으니 여는 날부터 물어보세요. 강남클럽 Jack는 강남구 강남대로 588 렉스관광호텔 지하에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-jack/</guid>
+    </item>
+    <item>
+      <title>강남클럽 피크 — 이름처럼 늦어야 재밌는 걸까</title>
+      <link>https://ff.nolcool.com/gangnam/club-peak/</link>
+      <description>너무 일찍 가면 텅 비어 있을 수 있습니다. 강남클럽 피크는 강남구 청담동 118-5 2층에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-peak/</guid>
+    </item>
+    <item>
+      <title>강남클럽 미로 — 들어가면 몇 시간쯤 놀게 될까</title>
+      <link>https://ff.nolcool.com/gangnam/club-miro/</link>
+      <description>놀 시간을 정하고 가면 돌아갈 차편도 쉽게 고릅니다. 강남클럽 미로는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-miro/</guid>
+    </item>
+    <item>
+      <title>강남클럽 유토피아 — 첫차 기다리며 놀기 좋은 날은</title>
+      <link>https://ff.nolcool.com/gangnam/club-utopia/</link>
+      <description>신사역 첫차 시간을 알아 두면 마음이 편합니다. 강남클럽 유토피아는 강남구 도산대로 205 호텔 지하에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-utopia/</guid>
+    </item>
+    <item>
+      <title>강남클럽 라퓨타 — 저녁 약속 뒤에 가면 이른 편일까</title>
+      <link>https://ff.nolcool.com/gangnam/club-laputa/</link>
+      <description>클럽은 대개 밤 10시가 넘어야 사람이 모입니다. 강남클럽 라퓨타는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-laputa/</guid>
+    </item>
+    <item>
+      <title>강남클럽 페이스 — 새벽까지 줄이 안 줄면 어쩌나</title>
+      <link>https://ff.nolcool.com/gangnam/club-face/</link>
+      <description>기다리다 지치지 않게 옮길 곳도 하나 정해 두세요. 강남클럽 페이스는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-face/</guid>
+    </item>
+    <item>
+      <title>강남클럽 밤앤밤 — 새벽 네 시에 도착해도 놀 수 있나</title>
+      <link>https://ff.nolcool.com/gangnam/club-bamnbam/</link>
+      <description>늦게 갈수록 닫는 시간을 먼저 물어야 합니다. 강남클럽 밤앤밤은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-bamnbam/</guid>
+    </item>
+    <item>
+      <title>강남클럽 아르떼 — 강남역 막차 놓친 뒤에 갈 만할까</title>
+      <link>https://ff.nolcool.com/gangnam/club-arte/</link>
+      <description>강남대로 쪽이라 심야 버스와 택시를 함께 생각해 두세요. 강남클럽 아르떼는 서초구 강남대로 415 대동빌딩 지하 1층에 있습니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/club-arte/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 하입 — 로데오에서 저녁 먹고 몇 시에</title>
+      <link>https://ff.nolcool.com/apgujeong/club-hype/</link>
+      <description>식사와 클럽 사이에 비는 시간이 생기기 쉽습니다. 압구정클럽 하입은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-hype/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 인트로 — 처음이면 붐비기 전에 가 볼까</title>
+      <link>https://ff.nolcool.com/apgujeong/club-intro/</link>
+      <description>사람이 적을 때 들어가면 덜 떨립니다. 압구정클럽 인트로는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-intro/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 컬러 — 금요일과 토요일 중 언제가 좋나</title>
+      <link>https://ff.nolcool.com/apgujeong/club-color/</link>
+      <description>요일마다 오는 손님이 달라 자주 나오는 물음입니다. 압구정클럽 컬러는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-color/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 디브릿지 — 밤 10시면 텅 비어 있을까</title>
+      <link>https://ff.nolcool.com/apgujeong/club-debridge/</link>
+      <description>문 여는 시간에 맞춰 가면 한산할 때가 많습니다. 압구정클럽 디브릿지는 강남구 도산대로49길 9에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-debridge/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 캔디맨 — 생일날 자정에 맞춰 들어가 보자</title>
+      <link>https://ff.nolcool.com/apgujeong/club-candyman/</link>
+      <description>열두 시를 어디서 맞을지 정하고 자리부터 물어보세요. 압구정클럽 캔디맨은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-candyman/</guid>
+    </item>
+    <item>
+      <title>압구정클럽 무인 — 한여름 밤엔 더 늦게까지 놀까</title>
+      <link>https://ff.nolcool.com/apgujeong/club-muin/</link>
+      <description>계절보다 요일이 먼저이니 여는 날부터 확인하세요. 압구정클럽 무인은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 돌아갈 길도 미리 정해 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/club-muin/</guid>
+    </item>
+    <item>
+      <title>압구정코드라운지 — 일주일에 이틀만 문을 연다</title>
+      <link>https://ff.nolcool.com/apgujeong/code-lounge/</link>
+      <description>금요일과 토요일 밤 10시부터입니다. 압구정코드라운지는 강남구 선릉로157길 12 지하 1층에 있습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/code-lounge/</guid>
+    </item>
+    <item>
+      <title>청담클럽 아르쥬 — 밤 11시 청담동 택시는 잡힐까</title>
+      <link>https://ff.nolcool.com/cheongdam/club-arju/</link>
+      <description>돌아갈 때 차가 안 잡히는 시간이 있습니다. 청담클럽 아르쥬는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheongdam/club-arju/</guid>
+    </item>
+    <item>
+      <title>이태원클럽 유토피아 — 이태원역 막차 뒤에도 괜찮을까</title>
+      <link>https://ff.nolcool.com/itaewon/club-utopia/</link>
+      <description>전철이 끊긴 뒤 집에 갈 방법을 먼저 생각하세요. 이태원클럽 유토피아는 용산구 이태원로 173-7 지하1층에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/itaewon/club-utopia/</guid>
+    </item>
+    <item>
+      <title>이태원클럽 메이드 — 헛걸음하기 전에 오늘 여는지 확인</title>
+      <link>https://ff.nolcool.com/itaewon/club-maid/</link>
+      <description>문을 닫았는지 확실하지 않은 곳입니다. 이태원클럽 메이드는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/itaewon/club-maid/</guid>
+    </item>
+    <item>
+      <title>이태원클럽 프리즘 — 주말마다 여는지 확인하고 가자</title>
+      <link>https://ff.nolcool.com/itaewon/club-prism/</link>
+      <description>이름이 바뀌었다는 말도 있어 확인이 먼저입니다. 이태원클럽 프리즘은 용산구 이태원로 221 지하에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/itaewon/club-prism/</guid>
+    </item>
+    <item>
+      <title>이태원개판포차 — 초저녁엔 포차, 늦으면 클럽일까</title>
+      <link>https://ff.nolcool.com/itaewon/gaepan-pocha/</link>
+      <description>언제 가느냐에 따라 다른 곳처럼 느껴질 수 있습니다. 이태원개판포차는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 신분증은 꼭 챙기세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/itaewon/gaepan-pocha/</guid>
+    </item>
+    <item>
+      <title>홍대클럽 버뮤다 — 화요일에도 여는 홍대의 밤</title>
+      <link>https://ff.nolcool.com/hongdae/club-bermuda/</link>
+      <description>월요일만 쉬고 밤 10시부터 아침 7시까지입니다. 홍대클럽 버뮤다는 마포구 와우산로 70 지하에 있습니다. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 돌아갈 길도 미리 정해 두세요. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/hongdae/club-bermuda/</guid>
+    </item>
+    <item>
+      <title>홍대클럽 퍼시픽 — 수업 없는 목요일 밤은 어떨까</title>
+      <link>https://ff.nolcool.com/hongdae/club-pacific/</link>
+      <description>평일에 여는지부터 물어보고 약속을 잡으세요. 홍대클럽 퍼시픽은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/hongdae/club-pacific/</guid>
+    </item>
+    <item>
+      <title>홍대클럽 메이드 — 문 닫았다는 말, 사실인지 묻자</title>
+      <link>https://ff.nolcool.com/hongdae/club-maid/</link>
+      <description>지금 여는지 확인되지 않았습니다. 홍대클럽 메이드는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/hongdae/club-maid/</guid>
+    </item>
+    <item>
+      <title>홍대클럽 도깨비 — 공연 보고 나와 바로 가도 될까</title>
+      <link>https://ff.nolcool.com/hongdae/club-dokkaebi/</link>
+      <description>상수역 쪽 공연장에서 걸어서 옮길 만한 거리입니다. 홍대클럽 도깨비는 마포구 와우산로 71 지하1층에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/hongdae/club-dokkaebi/</guid>
+    </item>
+    <item>
+      <title>노원청춘포차 — 기말고사 끝난 날 몇 시에 갈까</title>
+      <link>https://ff.nolcool.com/nowon/cheongchun-pocha/</link>
+      <description>학생이 몰리는 날은 일찍 가는 편이 낫습니다. 노원청춘포차는 노원구 노해로77길 22에 있습니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/nowon/cheongchun-pocha/</guid>
+    </item>
+    <item>
+      <title>용산드래곤시티 — KTX 내려서 바로 올라가 볼까</title>
+      <link>https://ff.nolcool.com/yongsan/dragon-city/</link>
+      <description>용산역에서 이어지는 자리라 기차 시간과 맞추기 좋습니다. 용산드래곤시티는 용산구 청파로20길 95에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/yongsan/dragon-city/</guid>
+    </item>
+    <item>
+      <title>서울반얀트리 — 노을 질 때 가야 할까 밤에 갈까</title>
+      <link>https://ff.nolcool.com/seoul-etc/seoul-banyantree/</link>
+      <description>남산 자락이라 어느 때 가느냐에 따라 보이는 것이 다릅니다. 서울반얀트리는 중구 장충단로 60에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/seoul-etc/seoul-banyantree/</guid>
+    </item>
+    <item>
+      <title>일산클럽 CJ — 금요일 밤 몇 시부터 북적일까</title>
+      <link>https://ff.nolcool.com/ilsan/club-cj/</link>
+      <description>정발산로에서 놀다 옮길 시간을 궁금해하는 분이 많습니다. 일산클럽 CJ는 고양시 일산동구 정발산로 39 지하1·2층에 있습니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/ilsan/club-cj/</guid>
+    </item>
+    <item>
+      <title>의정부아레나 — 1호선 끊기면 뭘 타고 돌아갈까</title>
+      <link>https://ff.nolcool.com/uijeongbu/arena/</link>
+      <description>늦게까지 놀 생각이면 돌아갈 길이 먼저입니다. 의정부아레나는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/uijeongbu/arena/</guid>
+    </item>
+    <item>
+      <title>용인사거리별밤 — 평일에 갔다가 불 꺼진 6층</title>
+      <link>https://ff.nolcool.com/yongin/sageori-byeolbam/</link>
+      <description>금요일과 토요일 밤 9시부터 엽니다. 용인사거리별밤은 용인시 처인구 금령로 116 용인타워 6층에 있습니다. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/yongin/sageori-byeolbam/</guid>
+    </item>
+    <item>
+      <title>부천클럽 파라곤 — 7호선 막차 전에 나올 수 있을까</title>
+      <link>https://ff.nolcool.com/bucheon/club-paragon/</link>
+      <description>돌아갈 전철 시간을 먼저 적어 두세요. 부천클럽 파라곤은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/bucheon/club-paragon/</guid>
+    </item>
+    <item>
+      <title>인천파라다이스씨티 — 저녁 비행기 전에 들러도 될까</title>
+      <link>https://ff.nolcool.com/incheon/paradise-city/</link>
+      <description>공항이 가까워 비행 시간과 묶어 생각하는 분이 많습니다. 인천파라다이스씨티는 중구 영종해안남로321번길 186에 있습니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/incheon/paradise-city/</guid>
+    </item>
+    <item>
+      <title>청주클럽 슈퍼문 — 이번 주는 금요일과 토요일만</title>
+      <link>https://ff.nolcool.com/cheongju/club-supermoon/</link>
+      <description>밤 10시에 열고 다른 날은 쉽니다. 청주클럽 슈퍼문은 청원구 1순환로 쪽 건물 4층에 있습니다. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/cheongju/club-supermoon/</guid>
+    </item>
+    <item>
+      <title>대전설탕클럽 — 월평동에서 자정 넘겨 놀아 볼까</title>
+      <link>https://ff.nolcool.com/daejeon/seoltang-club/</link>
+      <description>늦게 끝나는 날은 택시부터 생각해 두세요. 대전설탕클럽은 서구 월평동 507에 있습니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 신분증은 꼭 챙기세요. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/daejeon/seoltang-club/</guid>
+    </item>
+    <item>
+      <title>압구정라운지 디엠 — 둘이서 조용히, 몇 시가 좋을까</title>
+      <link>https://ff.nolcool.com/apgujeong/lounge-dm/</link>
+      <description>붐비기 전 시간에 가면 이야기 나누기 편합니다. 압구정라운지 디엠은 강남구 선릉로157길 14 지하 1층에 있습니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/lounge-dm/</guid>
+    </item>
+    <item>
+      <title>압구정이디엇라운지 — 저녁 9시와 자정의 온도 차이</title>
+      <link>https://ff.nolcool.com/apgujeong/idiot-lounge/</link>
+      <description>이른 시간과 늦은 시간에 오는 손님이 다릅니다. 압구정이디엇라운지는 강남구 신사동 655-6에 있습니다. 시간은 전화로 먼저 물어보세요. 처음 가는 분이 자주 묻는 예약과 주차, 연령대 이야기도 담았습니다. 나서기 전에 한 번 더 물어보면 확실합니다.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/apgujeong/idiot-lounge/</guid>
+    </item>
+    <item>
+      <title>강남호빠 로얄 — 퇴근하고 첫 방문, 몇 시가 편할까</title>
+      <link>https://ff.nolcool.com/gangnam/hoppa-royal/</link>
+      <description>처음이면 붐비기 전에 가는 편이 덜 어색합니다. 강남호빠 로얄은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약은 언제 하는지, 차는 가져가도 되는지, 어떤 연령대가 오는지도 짧게 답했습니다. 일행과 만날 시간부터 맞춰 두세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/gangnam/hoppa-royal/</guid>
+    </item>
+    <item>
+      <title>부산호빠 스타 — 여행 첫날 밤에 가도 괜찮을까</title>
+      <link>https://ff.nolcool.com/busan/hoppa-star/</link>
+      <description>짐을 숙소에 두고 가벼운 차림으로 나서세요. 부산호빠 스타는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 주차와 예약 방법, 오는 손님 나이대처럼 자주 묻는 것도 함께 적었습니다. 가기 전에 차근차근 읽어 보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/busan/hoppa-star/</guid>
+    </item>
+    <item>
+      <title>장안동호빠 빵빵 — 회식 끝나는 10시면 자리 있을까</title>
+      <link>https://ff.nolcool.com/jangan/hoppa-bbangbbang/</link>
+      <description>여럿이 갈 때는 도착 시간을 먼저 알려 주세요. 장안동호빠 빵빵은 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 예약할 때 할 말과 주차, 분위기에 대한 물음에도 이어서 답했습니다. 술을 마신다면 차는 두고 오세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/jangan/hoppa-bbangbbang/</guid>
+    </item>
+    <item>
+      <title>건대호빠 W — 건대입구 막차 시간 알고 가자</title>
+      <link>https://ff.nolcool.com/geondae/hoppa-w/</link>
+      <description>2호선과 7호선이 끊기는 시간이 다릅니다. 건대호빠 W는 주소를 아직 확인하는 중입니다. 시간은 전화로 먼저 물어보세요. 차를 두고 갈지, 예약은 어떻게 하는지, 분위기는 어떤지도 읽고 나서세요. 궁금한 것은 적어 두었다가 한 번에 물어보세요.</description>
+      <guid isPermaLink="true">https://ff.nolcool.com/geondae/hoppa-w/</guid>
     </item>
   </channel>
 </rss>

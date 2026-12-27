@@ -22,14 +22,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         본 사이트는 만 19세 이상 이용 가능합니다.
       </div>
 
-      {/* [후킹1] 상단 고정 배너 — 메인 유입 */}
+      {/* 상단 고정 배너 — 메인 유입 */}
       <a
         href={MAIN}
         target="_blank"
         rel="noopener noreferrer"
         className="top-banner block"
       >
-        고급 정보+실시간 예약은 ★놀쿨★에서 →
+        주소와 여는 시각, 놀쿨에서 찾기 →
       </a>
 
       {/* Header */}
@@ -56,10 +56,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Main — 하단 2줄 바 여백 확보 (44+48=92px) */}
       <main className="flex-1 pb-[100px]" role="main">{children}</main>
 
-      {/* 중독 엔진 글로벌 오버레이 */}
+      {/* 읽기 진행 막대 */}
       <EngagementOverlay />
 
-      {/* [후킹8] 푸터 직전 대형 CTA */}
+      {/* 푸터 직전 대형 CTA */}
       <section className="px-4 py-8">
         <a
           href={MAIN}
@@ -68,13 +68,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           className="footer-mega-cta block"
         >
           <p className="text-2xl font-black mb-2">
-            103개 업소 실시간 순위
+            오늘 밤, 어느 동네로 갈까
           </p>
           <p className="text-base font-bold opacity-90 mb-4">
-            AI추천 + 리뷰 + 비교 — 놀쿨 바로가기
+            주소와 여는 시각을 동네별로 모았습니다
           </p>
           <span className="inline-block bg-white text-[#7C3AED] font-extrabold px-6 py-2.5 rounded-xl text-sm">
-            놀쿨에서 제대로 된 밤 시작하기 →
+            놀쿨에서 찾아보기 →
           </span>
         </a>
       </section>
@@ -121,7 +121,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4 className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">안내</h4>
               <ul className="space-y-2.5 text-sm text-slate-400">
-                <li>영업 확인된 업소만 수록</li>
+                <li>확인하지 못한 것은 그렇다고 적음</li>
                 <li>영업시간은 변동 가능</li>
                 <li>방문 전 전화 확인 권장</li>
               </ul>

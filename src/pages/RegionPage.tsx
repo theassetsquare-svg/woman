@@ -119,7 +119,7 @@ export default function RegionPage() {
           </ul>
         )}
         <p className="text-[#475569] text-sm leading-relaxed">
-          {seo ? seo.desc : `${region.name} 지역 검증된 ${venueList.length}곳 정보를 확인하세요.`}
+          {seo ? seo.desc : `${region.name}에서 갈 수 있는 ${venueList.length}곳의 주소와 여는 시각입니다.`}
         </p>
       </div>
 
@@ -142,7 +142,7 @@ export default function RegionPage() {
       {/* Venues */}
       {venueList.length === 0 ? (
         <div className="text-center py-20 text-[#475569]">
-          <p className="text-base font-medium">이 지역에 등록된 업소가 없습니다.</p>
+          <p className="text-base font-medium">이 동네에는 아직 실은 가게가 없습니다.</p>
         </div>
       ) : (
         <div className="venue-grid">
@@ -178,16 +178,16 @@ export default function RegionPage() {
         rel="noopener noreferrer"
         className="footer-mega-cta block mt-10"
       >
-        <p className="text-lg font-black mb-1">103개 전체 업소 비교+랭킹</p>
-        <p className="text-sm opacity-80">놀쿨에서 확인 →</p>
+        <p className="text-lg font-black mb-1">다른 동네도 함께 보기</p>
+        <p className="text-sm opacity-80">놀쿨에서 보기 →</p>
       </a>
 
       {/* Note */}
       <div className="note-box mt-10">
-        <h3 className="text-base font-bold text-[#111111] mb-2">참고사항</h3>
+        <h3 className="text-base font-bold text-[#111111] mb-2">나서기 전에</h3>
         <ul className="text-sm text-[#475569] space-y-1.5 leading-relaxed">
-          <li>영업시간 및 운영 조건은 변동될 수 있습니다.</li>
-          <li>방문 전 반드시 전화로 영업 여부를 확인하세요.</li>
+          <li>여는 시각은 바뀔 수 있습니다. 가는 날 전화로 확인하세요.</li>
+          <li>신분증과 돌아올 차편은 집에서 챙기세요.</li>
         </ul>
       </div>
 

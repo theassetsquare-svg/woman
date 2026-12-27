@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { venues, getVenueLabel } from '../data/venues';
 import { venuePath } from '../utils/slug';
 
@@ -27,19 +27,19 @@ export function DailyReward() {
   const idx = Math.floor(rng() * venues.length);
   const venue = venues[idx];
   const fortunes = [
-    '오늘 밤은 운명적인 만남이 기다립니다',
-    '에너지 넘치는 밤이 될 거예요',
-    '조용하지만 깊은 대화의 밤',
-    '예상 못한 곳에서 손꼽히는 시간을',
-    '오늘은 새로운 곳을 탐험할 때',
-    '단골이 될 곳을 발견할 거예요',
-    '분위기 끝내주는 밤이 올 예정',
+    '오늘은 안 가 본 동네를 골라 보세요',
+    '막차 시각을 먼저 보고 나서면 마음이 편합니다',
+    '저녁을 든든히 먹고 가면 밤이 길어집니다',
+    '일행에게 만날 역 출구부터 보내 보세요',
+    '일찍 가서 일찍 나오는 밤도 좋습니다',
+    '전화 한 통이면 헛걸음을 막습니다',
+    '신분증은 지금 가방에 넣어 두세요',
   ];
   const fortune = fortunes[Math.floor(rng() * fortunes.length)];
 
   return (
     <div className="engagement-card">
-      <p className="text-xs text-accent font-bold mb-1">오늘의 운세</p>
+      <p className="text-xs text-accent font-bold mb-1">오늘의 한 줄</p>
       <p className="text-sm text-[#333333] mb-3 leading-relaxed">{fortune}</p>
       <Link
         to={venuePath(venue)}
@@ -47,7 +47,7 @@ export function DailyReward() {
         rel="noopener noreferrer"
         className="block p-3 bg-surface-warm rounded-xl border border-rosegold hover:border-accent transition-colors"
       >
-        <p className="text-xs text-accent font-bold mb-0.5">운명의 장소</p>
+        <p className="text-xs text-accent font-bold mb-0.5">오늘 펼쳐 볼 가게</p>
         <p className="text-sm font-black text-[#111111]">{getVenueLabel(venue)}</p>
         <p className="text-xs text-[#555555] mt-0.5">{venue.area}</p>
       </Link>
@@ -83,7 +83,7 @@ export function StreakTracker() {
   return (
     <div className="engagement-card">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs text-accent font-bold">출석 스트릭</p>
+        <p className="text-xs text-accent font-bold">이어서 온 날</p>
         <span className="text-xs font-bold text-[#111111]">{level}</span>
       </div>
       <div className="flex gap-1 mb-2">
@@ -103,7 +103,7 @@ export function StreakTracker() {
         ))}
       </div>
       <p className="text-xs text-[#555555]">
-        {streak}일 연속 방문 중 {streak >= 7 ? '— 대단해요!' : streak >= 3 ? '— 좋은 습관!' : '— 매일 와보세요!'}
+        {streak}일 연속 방문 중 {streak >= 7 ? '— 자주 오시네요' : streak >= 3 ? '— 반갑습니다' : '— 처음 오셨네요'}
       </p>
     </div>
   );
@@ -120,18 +120,18 @@ export function ExplorationProgress() {
   return (
     <div className="engagement-card">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs text-accent font-bold">탐험 진행률</p>
+        <p className="text-xs text-accent font-bold">둘러본 가게</p>
         <span className="text-xs font-black text-[#111111]">{visited.length}/{venues.length}</span>
       </div>
       <div className="h-2 bg-rosegold/30 rounded-full overflow-hidden mb-2">
         <div className="h-full bg-gradient-to-r from-accent to-pink rounded-full transition-all duration-700" style={{ width: `${pct}%` }} />
       </div>
       <p className="text-xs text-[#555555]">
-        {pct < 10 ? '아직 시작 단계! 더 많은 곳을 탐험해보세요.' :
+        {pct < 10 ? '이제 시작입니다. 옆 동네도 눌러 보세요.' :
          pct < 25 ? `다음 목표: ${nextMilestone}% — ${nextMilestone - pct}% 남았어요!` :
-         pct < 50 ? '절반 가까이 왔어요! 계속 탐험하세요.' :
-         pct < 75 ? '이미 절반 이상! 마스터가 되어가고 있어요.' :
-         '거의 다 탐험했어요! 전설의 탐험가!'}
+         pct < 50 ? '절반 가까이 봤습니다.' :
+         pct < 75 ? '절반을 넘겼습니다.' :
+         '거의 다 봤습니다.'}
       </p>
     </div>
   );
@@ -190,16 +190,16 @@ export function DailyMission() {
       const region = regionNames[regionIdx % regionNames.length];
 
       setMissions([
-        { text: `${region} 지역 업소 3곳 둘러보기`, done: false },
+        { text: `${region} 지역 가게 3곳 둘러보기`, done: false },
         { text: '퀴즈 한 번 도전하기', done: false },
-        { text: '오늘의 운세 확인하기', done: true },
+        { text: '오늘의 한 줄 읽기', done: true },
       ]);
       setLS('missionDate', today);
     } else {
       setMissions([
-        { text: '업소 3곳 둘러보기', done: visited.length >= 3 },
+        { text: '가게 3곳 둘러보기', done: visited.length >= 3 },
         { text: '퀴즈 도전하기', done: (getLS('quizDone', false) as boolean) },
-        { text: '오늘의 운세 확인하기', done: true },
+        { text: '오늘의 한 줄 읽기', done: true },
       ]);
     }
   }, []);
@@ -225,7 +225,7 @@ export function DailyMission() {
         ))}
       </div>
       {completed === missions.length && (
-        <p className="text-xs text-accent font-bold mt-2">미션 완료! +30P 획득</p>
+        <p className="text-xs text-accent font-bold mt-2">오늘 할 일을 다 했습니다</p>
       )}
     </div>
   );
@@ -247,7 +247,7 @@ export function EndlessFeed() {
 
   return (
     <div>
-      <h3 className="text-base font-extrabold text-[#111111] mb-3">끝없는 탐험</h3>
+      <h3 className="text-base font-extrabold text-[#111111] mb-3">더 둘러보기</h3>
       <div className="space-y-3">
         {items.map((v, i) => (
           <Link
@@ -318,104 +318,6 @@ export function ScrollReward() {
   );
 }
 
-// ========== [9] 체류 시간 마일스톤 ==========
-export function DwellMilestone() {
-  const [showMilestone, setShowMilestone] = useState(false);
-  const [lastMilestone, setLastMilestone] = useState(0);
-  const lastMilestoneRef = useRef(0);
-
-  useEffect(() => {
-    const start = Date.now();
-    let hideTimer: ReturnType<typeof setTimeout>;
-    const timer = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - start) / 60000);
-      const milestones = [3, 5, 10, 15, 30, 60, 90];
-      const current = milestones.filter(m => elapsed >= m).pop() || 0;
-      if (current > lastMilestoneRef.current) {
-        lastMilestoneRef.current = current;
-        setLastMilestone(current);
-        setShowMilestone(true);
-        const points = (getLS('points', 0) as number) + current;
-        setLS('points', points);
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => setShowMilestone(false), 4000);
-      }
-    }, 30000);
-    return () => { clearInterval(timer); clearTimeout(hideTimer); };
-  }, []);
-
-  if (!showMilestone) return null;
-
-  return (
-    <div className="fixed top-20 left-0 right-0 z-50 max-w-[480px] mx-auto px-4 animate-fade-in-up">
-      <div className="bg-gradient-to-r from-accent to-pink text-white text-center py-2.5 px-4 rounded-xl shadow-lg">
-        <p className="text-sm font-bold">{lastMilestone}분 달성! +{lastMilestone}P 🎉</p>
-      </div>
-    </div>
-  );
-}
-
-// ========== [10] 오토넥스트 — 페이지 하단 도달 시 다음 추천 ==========
-export function AutoNext() {
-  const location = useLocation();
-  const [show, setShow] = useState(false);
-  const [nextVenue, setNextVenue] = useState<typeof venues[0] | null>(null);
-  const [countdown, setCountdown] = useState(5);
-  const [cancelled, setCancelled] = useState(false);
-
-  useEffect(() => {
-    setShow(false);
-    setCancelled(false);
-    setCountdown(5);
-
-    const handler = () => {
-      const scrolled = window.scrollY;
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 200 && scrolled / total >= 0.9) {
-        const rng = seededRandom(Date.now());
-        const v = venues[Math.floor(rng() * venues.length)];
-        setNextVenue(v);
-        setShow(true);
-      }
-    };
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!show || cancelled || countdown <= 0) return;
-    const timer = setTimeout(() => setCountdown(c => c - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [show, cancelled, countdown]);
-
-  if (!show || cancelled || !nextVenue) return null;
-
-  return (
-    <div className="fixed bottom-20 left-0 right-0 z-40 max-w-[480px] mx-auto px-4 animate-slide-up">
-      <div className="bg-white border-2 border-accent rounded-xl p-4 shadow-xl">
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-xs text-accent font-bold">다음 추천</p>
-          <button onClick={() => setCancelled(true)} className="text-xs text-[#555555] hover:text-[#111111]">✕</button>
-        </div>
-        <Link
-          to={venuePath(nextVenue)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
-          <p className="text-sm font-black text-[#111111] hover:text-accent transition-colors">{getVenueLabel(nextVenue)}</p>
-          <p className="text-xs text-[#555555] mt-0.5">{nextVenue.area}</p>
-        </Link>
-        {countdown > 0 && (
-          <div className="mt-2 h-1 bg-rosegold/30 rounded-full overflow-hidden">
-            <div className="h-full bg-accent rounded-full transition-all" style={{ width: `${(countdown / 5) * 100}%` }} />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 // ========== 메인 사이드바 위젯 (홈페이지 전용) ==========
 export function EngagementSidebar() {
   return (
@@ -429,12 +331,7 @@ export function EngagementSidebar() {
 }
 
 // ========== 글로벌 오버레이 (Layout에 포함) ==========
+// 2026-12-27 — 글을 가리며 따라다니던 두 칸(머문 시간 축하 · 다음 가게 카운트다운)은 읽기를 막아 없앰. 진행 막대만 둔다.
 export function EngagementOverlay() {
-  return (
-    <>
-      <ScrollReward />
-      <DwellMilestone />
-      <AutoNext />
-    </>
-  );
+  return <ScrollReward />;
 }

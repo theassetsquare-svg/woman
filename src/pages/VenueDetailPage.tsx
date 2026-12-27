@@ -9,7 +9,7 @@ import { useOgMeta } from '../hooks/useOgMeta';
 import { useRobots } from '../hooks/useRobots';
 import { venuePath } from '../utils/slug';
 import VenueCard from '../components/VenueCard';
-import { MidBreakHook, SimilarHook, AIRecommendHook, BlurLockSection, CompareHook, ShareButton, WriteReviewHook, CouponHook, ExploreProgress, AutoplayNext, ScrollProgressBar, ComparisonTable, SwipeGallery, InlineQuiz, SecretReveal, InfiniteRelated, InsiderTip, AlsoVisited, haptic, BeforeAfter, SimpleMap, ReadTime, StickyHighlight, ExitPopup } from '../components/HookingWidgets';
+import { MidBreakHook, SimilarHook, ShareButton, ExploreProgress, AutoplayNext, ScrollProgressBar, ComparisonTable, InfiniteRelated, haptic, SimpleMap, ReadTime, ReadyCheck, hoursLabel } from '../components/HookingWidgets';
 import { useTrackVisit } from '../components/EngagementEngine';
 
 const MAIN = getMainLink();
@@ -38,7 +38,7 @@ export default function VenueDetailPage() {
           url: venuePath(venue),
           imageAlt: topCard ? topCard.alt : venueLabel,
         }
-      : { title: '업소를 찾을 수 없습니다', description: '', image: '', url: '' }
+      : { title: '가게를 찾을 수 없습니다', description: '', image: '', url: '' }
   );
   // 데이터에 없는 업소(삭제/구 URL)는 noindex 처리 — soft-404 방지
   useRobots(!venue);
@@ -114,7 +114,7 @@ export default function VenueDetailPage() {
   if (!venue) {
     return (
       <div className="px-4 py-24 text-center">
-        <h1 className="text-xl mb-3">업소를 찾을 수 없습니다</h1>
+        <h1 className="text-xl mb-3">가게를 찾을 수 없습니다</h1>
         <Link to="/venues" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent-hover font-semibold text-base">
           전체 목록으로 돌아가기
         </Link>
@@ -139,7 +139,7 @@ export default function VenueDetailPage() {
       </nav>
 
       {/* 읽는 시간 표시 */}
-      <ReadTime venue={venue} />
+      <ReadTime venue={venue} chars={venueContent ? venueContent.intro.length + venueContent.sections.reduce((n, x) => n + x.body.length, 0) + venueContent.faq.reduce((n, x) => n + x.a.length, 0) + 200 : 500} />
 
       {/* Hero — 가게이름 + 닉네임 썸네일 */}
       <section className="mb-8 animate-fade-in-up">
@@ -175,7 +175,6 @@ export default function VenueDetailPage() {
 
         <div className="flex items-center gap-2 mb-3">
           <span className="venue-badge-night" data-cat={venue.category}>{catLabel}</span>
-          <span className="venue-badge-open text-sm px-3 py-0.5">영업중</span>
           {ad && <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span>}
         </div>
 
@@ -213,12 +212,12 @@ export default function VenueDetailPage() {
 
       {/* Detail Info */}
       <section className="content-section">
-        <h2 className="text-lg">{venueLabel} 상세 정보</h2>
+        <h2 className="text-lg">{venueLabel} 주소와 시각</h2>
         <p className="text-[#1e293b] text-base leading-relaxed mb-4">{venue.description}</p>
 
         <div className="space-y-2 mb-4">
           <InfoRow label="주소" value={venue.address} />
-          <InfoRow label="영업시간" value={venue.hours} />
+          <InfoRow label="여는 시각" value={hoursLabel(venue.hours)} />
           <InfoRow label="연락처" value={ad ? ad.tel : venue.phone} />
           {ad ? <InfoRow label="문의" value={`담당 ${ad.nick}`} /> : inq && <InfoRow label="문의" value={inq.text} />}
         </div>
@@ -235,10 +234,7 @@ export default function VenueDetailPage() {
       {/* 약도 + 거리 정보 */}
       <SimpleMap venue={venue} />
 
-      {/* 스와이프 갤러리 (6장 + 한줄 스토리) */}
-      <SwipeGallery venue={venue} />
-
-      {/* [후킹2] 중간 끊기 */}
+      {/* 중간 끊기 */}
       <MidBreakHook />
 
       {/* Content Engine */}
@@ -246,7 +242,7 @@ export default function VenueDetailPage() {
         <>
           {/* Summary */}
           <section className="content-section">
-            <h2 className="text-lg">{venueLabel} 핵심 요약</h2>
+            <h2 className="text-lg">{venueLabel} 먼저 알 것</h2>
             <div className="summary-box">
               <ul className="space-y-2.5">
                 {venueContent.summary.map((item, i) => (
@@ -263,58 +259,19 @@ export default function VenueDetailPage() {
 
           {/* Intro */}
           <section className="content-section">
-            <h2 className="text-lg">{subKeywords[0]} 이용 가이드</h2>
+            <h2 className="text-lg">{venueLabel}, 몇 시에 가고 몇 시에 나올까</h2>
             <p className="text-[#1e293b] text-base leading-[1.85] whitespace-pre-line">{venueContent.intro}</p>
           </section>
-
-          {/* 본문 이미지 1 — intro 아래 */}
-          <div className="my-4">
-            <img
-              src={`/og/${venue.id === 'daejeon-won-night' ? 'daejeon-won-night-v2' : venue.id}.jpg`}
-              alt="현장 분위기"
-              width={480}
-              height={270}
-              loading="lazy"
-              className="content-img"
-            />
-            <p className="content-img-caption">현장 분위기</p>
-          </div>
 
           {/* Sections (show first 3, then hooking, then rest) */}
           {venueContent.sections.slice(0, 3).map((sec, i) => (
             <section key={i} className="content-section">
               <h3 className="text-base font-bold text-[#111111]">{sec.title}</h3>
               <p className="text-[#1e293b] text-base leading-[1.85] whitespace-pre-line">{sec.body}</p>
-              {/* 2번째 섹션 뒤 이미지 삽입 */}
-              {i === 1 && (
-                <div className="my-4">
-                  <img
-                    src={`/og/${venue.id === 'daejeon-won-night' ? 'daejeon-won-night-v2' : venue.id}.jpg`}
-                    alt="내부 공간"
-                    width={480}
-                    height={270}
-                    loading="lazy"
-                    className="content-img"
-                  />
-                  <p className="content-img-caption">내부 공간</p>
-                </div>
-              )}
             </section>
           ))}
 
-          {/* [후킹9] 블러 잠금 — 전체 리뷰 확인은 메인에서 */}
-          <BlurLockSection>
-            <div className="space-y-2">
-              <p className="text-sm font-bold text-[#111111]">방문자 리뷰 모아보기</p>
-              <p className="text-base font-bold text-[#111111]">실제 방문 후기와 평점을 한 번에</p>
-              <p className="text-sm text-[#333333]">분위기 · 사운드 · 서비스 · 접근성 항목별 리뷰</p>
-            </div>
-          </BlurLockSection>
-
-          {/* 첫 방문 vs 단골 */}
-          <BeforeAfter venue={venue} />
-
-          {/* [후킹3] 비슷한 업소 추천 → 메인 */}
+          {/* 비슷한 업소 추천 → 메인 */}
           <SimilarHook />
 
           {/* Remaining sections */}
@@ -325,25 +282,9 @@ export default function VenueDetailPage() {
             </section>
           ))}
 
-          {/* 인사이더 팁 — 스크롤 70% */}
-          <InsiderTip venue={venue} />
-
-          {/* 본문 이미지 3 — 나머지 섹션 후 */}
-          <div className="my-4">
-            <img
-              src={`/og/${venue.id === 'daejeon-won-night' ? 'daejeon-won-night-v2' : venue.id}.jpg`}
-              alt="위치 및 접근성"
-              width={480}
-              height={270}
-              loading="lazy"
-              className="content-img"
-            />
-            <p className="content-img-caption">위치 및 접근성 안내</p>
-          </div>
-
           {/* Quick Plan */}
           <section className="content-section">
-            <h2 className="text-lg">{venueLabel} 30초 플랜</h2>
+            <h2 className="text-lg">{venueLabel} 오늘 밤 차례</h2>
             <div className="quickplan-box">
               <p className="text-[#111111] font-bold text-base mb-3">{venueContent.quickPlan.decision}</p>
               <div className="space-y-2 mb-3">
@@ -358,36 +299,21 @@ export default function VenueDetailPage() {
             </div>
           </section>
 
-          {/* [후킹4] AI 추천 */}
-          <AIRecommendHook />
-
           {/* 비교표 */}
           <ComparisonTable venue={venue} />
 
-          {/* [후킹11] 비교 기능 */}
-          <CompareHook />
-
-          {/* 인라인 퀴즈 */}
-          <InlineQuiz venue={venue} />
+          {/* 가기 전 확인 목록 */}
+          <ReadyCheck venue={venue} />
 
           {/* FAQ */}
           <section className="content-section">
-            <h2 className="text-lg">{venueLabel} FAQ</h2>
+            <h2 className="text-lg">자주 묻는 질문</h2>
             <div className="space-y-2.5">
               {venueContent.faq.map((item, i) => (
                 <FaqItem key={i} q={item.q} a={item.a} />
               ))}
             </div>
           </section>
-
-          {/* [후킹14] 리뷰 작성 */}
-          <WriteReviewHook />
-
-          {/* [후킹15] 쿠폰 */}
-          <CouponHook />
-
-          {/* 사장님만 아는 숨겨진 팁 — 스크롤 80% */}
-          <SecretReveal venue={venue} />
 
           {/* Conclusion */}
           <section className="content-section">
@@ -400,9 +326,9 @@ export default function VenueDetailPage() {
 
       {/* Bottom CTA */}
       <section className="bottom-cta p-6 text-center mb-8">
-        <h3 className="text-base font-extrabold text-[#111111] mb-2">{subKeywords[0]} 방문 전 확인</h3>
+        <h3 className="text-base font-extrabold text-[#111111] mb-2">{subKeywords[0]}, 가기 전에 전화 한 통</h3>
         <p className="text-[#475569] text-xs mb-4 leading-relaxed">
-          영업시간 및 운영 조건은 변동될 수 있습니다. 방문 전 전화로 확인하세요.
+          여는 시각은 바뀔 수 있습니다. 가는 날 한 번 더 확인하세요.
         </p>
         {venue.phone && venue.phone !== '별도문의' && (
           <a
@@ -416,19 +342,16 @@ export default function VenueDetailPage() {
         )}
       </section>
 
-      {/* [오토플레이] 5초 후 다음 글 자동 이동 */}
+      {/* [오토플레이] 다음 가게 안내(자동 이동 없음) */}
       {related.length > 0 && (
         <AutoplayNext venue={related[0]} />
       )}
-
-      {/* 여기 다녀간 사람들이 또 간 곳 */}
-      <AlsoVisited venue={venue} />
 
       {/* Related — 같은 지역 */}
       {related.length > 0 && (
         <section className="mb-8">
           <h2 className="text-lg mb-4">
-            {getRegionName(venue.region)} 다른 업소
+            {getRegionName(venue.region)} 다른 가게
           </h2>
           <div className="venue-grid">
             {related.map((v) => (
@@ -442,7 +365,7 @@ export default function VenueDetailPage() {
       {sameCat.length > 0 && (
         <section className="mb-8">
           <h2 className="text-lg mb-4">
-            다른 지역 {catLabel} 추천
+            다른 동네 {catLabel}
           </h2>
           <div className="venue-grid">
             {sameCat.map((v) => (
@@ -455,22 +378,16 @@ export default function VenueDetailPage() {
       {/* 무한 스크롤 추천 */}
       <InfiniteRelated venue={venue} />
 
-      {/* [후킹5] 전체 비교 → 메인 */}
+      {/* 전체 비교 → 메인 */}
       <a
         href={MAIN}
         target="_blank"
         rel="noopener noreferrer"
         className="footer-mega-cta block mb-8"
       >
-        <p className="text-lg font-black mb-1">103개 전체 업소 실시간 순위</p>
-        <p className="text-sm opacity-80">AI추천+리뷰 → 놀쿨 바로가기</p>
+        <p className="text-lg font-black mb-1">전국 가게를 동네와 시각으로</p>
+        <p className="text-sm opacity-80">놀쿨에서 보기 →</p>
       </a>
-
-      {/* 숨겨진 장점 — 스크롤 50% */}
-      <StickyHighlight venue={venue} />
-
-      {/* 이탈 방지 팝업 — 스크롤 올릴 때 */}
-      <ExitPopup venue={venue} />
 
       {/* 일산83-1 — 광고주 쪽(src/data/venueAds.ts): 하단 고정 전화바 · 번호만 */}
       {ad && (
@@ -510,7 +427,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
     <div className="detail-info-card flex items-start gap-3">
       <div className="min-w-0">
         <span className="text-xs text-[#475569] font-semibold uppercase tracking-wider block mb-0.5">{label}</span>
-        <span className="text-sm font-semibold text-[#111111] block truncate">{value}</span>
+        <span className="text-base font-semibold text-[#111111] block">{value}</span>
       </div>
     </div>
   );
@@ -521,7 +438,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   return (
     <div className="faq-item">
       <button onClick={() => setOpen(!open)}>
-        <span className="text-sm font-semibold text-[#111111]">{q}</span>
+        <span className="text-base font-semibold text-[#111111] text-left">{q}</span>
         <svg
           className={`w-4 h-4 text-[#475569] shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           fill="none"

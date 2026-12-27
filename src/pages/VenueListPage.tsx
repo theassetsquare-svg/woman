@@ -63,9 +63,9 @@ export default function VenueListPage() {
   return (
     <div className="px-4 py-8">
       <div className="mb-8">
-        <h1 className="mb-2">전체 업소 목록</h1>
+        <h1 className="mb-2">전체 가게 목록</h1>
         <p className="text-[#475569] text-sm leading-relaxed">
-          전국 {TOTAL}곳을 검색하고 비교하세요.
+          전국 {TOTAL}곳입니다. 이름이나 동네를 적으면 바로 좁혀집니다.
         </p>
       </div>
 
@@ -75,7 +75,7 @@ export default function VenueListPage() {
         <input
           id="venue-search"
           type="text"
-          placeholder="업소명, 지역, 태그로 검색..."
+          placeholder="가게 이름이나 동네"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="search-input"

@@ -40,6 +40,7 @@ function parseVenues() {
     const phone = field(chunk, 'phone');
     const address = field(chunk, 'address');
     const hours = field(chunk, 'hours');
+    const hoursLd = field(chunk, 'hours_ld');
     const description = field(chunk, 'description');
     const contact = field(chunk, 'contact');
     const cardHook = field(chunk, 'card_hook');
@@ -49,7 +50,7 @@ function parseVenues() {
     const prefix = region + '-';
     const slug = id.startsWith(prefix) ? id.slice(prefix.length) : id;
     const path = `/${region}/${slug}`;
-    results.push({ id, name, region, area, seoArea, keyword, category, phone, address, hours, description, contact, cardHook, tags, path });
+    results.push({ id, name, region, area, seoArea, keyword, category, phone, address, hours, hoursLd, description, contact, cardHook, tags, path });
   }
   return results;
 }
@@ -104,7 +105,12 @@ function finalizeMeta(base, extras = []) {
 }
 
 const napLink = (label) =>
-  `<p><a href="${MAIN}" target="_blank" rel="noopener noreferrer">놀쿨에서 ${escHtml(label)} 실시간 순위·더 많은 정보 보기 →</a></p>`;
+  `<p><a href="${MAIN}" target="_blank" rel="noopener noreferrer">놀쿨에서 ${escHtml(label)} 주소와 여는 시각 더 보기 →</a></p>`;
+
+// 화면(HookingWidgets hoursLabel)과 같은 글자 — 「PM 7:00 ~ AM 5:00」 → 「저녁 7시 ~ 새벽 5시」
+function hoursLabel(h) {
+  return String(h).replace(/PM (\d+)/g, (_, n) => `${+n >= 9 && +n < 12 ? '밤' : '저녁'} ${n}`).replace(/AM (\d+)/g, '새벽 $1').replace(/(\d+):00/g, '$1시').replace(/(\d+):(\d+)/g, '$1시 $2분');
+}
 
 function parseHours(h) {
   if (!h || h === '별도문의') return null;
@@ -121,19 +127,19 @@ function venueBody(v) {
   const c = CONTENT[v.id] || {};
   const region = getRegionName(v.region);
   const summary = c.summary?.length
-    ? `<h2>${escHtml(v.keyword)} 핵심 요약</h2><ul>${c.summary.map((s) => `<li>${escHtml(s)}</li>`).join('')}</ul>` : '';
-  const intro = c.intro ? `<h2>${escHtml(v.keyword)} 이용 가이드</h2>${para(c.intro)}` : '';
+    ? `<h2>${escHtml(v.keyword)} 먼저 알 것</h2><ul>${c.summary.map((s) => `<li>${escHtml(s)}</li>`).join('')}</ul>` : '';
+  const intro = c.intro ? `<h2>${escHtml(v.keyword)}, 몇 시에 가고 몇 시에 나올까</h2>${para(c.intro)}` : '';
   const secs = (c.sections || []).map((s) => `<h3>${escHtml(s.title)}</h3>${para(s.body)}`).join('');
   const qp = c.quickPlan?.decision
-    ? `<h2>${escHtml(v.keyword)} 30초 플랜</h2><p>${escHtml(c.quickPlan.decision)}</p>` +
+    ? `<h2>${escHtml(v.keyword)} 오늘 밤 차례</h2><p>${escHtml(c.quickPlan.decision)}</p>` +
       (c.quickPlan.scenarios?.length ? `<ul>${c.quickPlan.scenarios.map((s) => `<li>${escHtml(s)}</li>`).join('')}</ul>` : '') +
       (c.quickPlan.costNote ? `<p>${escHtml(c.quickPlan.costNote)}</p>` : '') : '';
   const faq = c.faq?.length
     ? `<h2>${escHtml(v.keyword)} 자주 묻는 질문</h2><dl>${c.faq.map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`).join('')}</dl>` : '';
-  const concl = c.conclusion ? `<h2>${escHtml(v.keyword)} 마무리</h2>${para(c.conclusion)}` : '';
+  const concl = c.conclusion ? `<h2>나서기 전에</h2>${para(c.conclusion)}` : '';
   const nap = [];
   if (v.address) nap.push(`<li><strong>주소</strong> ${escHtml(v.address)}</li>`);
-  if (v.hours && v.hours !== '별도문의') nap.push(`<li><strong>영업시간</strong> ${escHtml(v.hours)}</li>`);
+  if (v.hours && v.hours !== '별도문의') nap.push(`<li><strong>여는 시각</strong> ${escHtml(hoursLabel(v.hours))}</li>`);
   if (v.phone && v.phone !== '별도문의') nap.push(`<li><strong>연락처</strong> ${escHtml(v.phone)}${v.contact ? ' (' + escHtml(v.contact) + ')' : ''}</li>`);
   const inq = inquiryCards[v.id];
   const ad = venueAds[v.id];
@@ -145,12 +151,12 @@ function venueBody(v) {
   const inqImg = card ? `\n<img src="${escAttr(card.card)}" width="1200" height="1200" alt="${escAttr(card.alt)}" style="max-width:100%;height:auto" />` : '';
   const adMark = ad ? '<p><span class="text-xs font-bold px-2 py-0.5 rounded bg-[#222] text-white">예약담당</span></p>\n' : '';
   const adBar = ad ? `\n<a href="${telHref(ad.tel)}" class="phone-bar flex items-center justify-center gap-3"><span class="text-white font-bold">${escHtml(ad.tel)}</span></a>` : '';
-  const napBlock = nap.length ? `<h2>${escHtml(v.keyword)} 위치·이용 안내</h2><ul>${nap.join('')}</ul>` : '';
+  const napBlock = nap.length ? `<h2>${escHtml(v.keyword)} 주소와 시각</h2><ul>${nap.join('')}</ul>` : '';
   // 관련 업소(실연관: 같은 지역 + 같은 유형) — dead-end 방지·페이지간 이동
   const sameRegion = linkVenues.filter((x) => x.region === v.region && x.id !== v.id).slice(0, 4);
   const sameCat = linkVenues.filter((x) => x.category === v.category && x.region !== v.region && x.id !== v.id).slice(0, 4);
-  const relRegion = sameRegion.length ? `<h2>${escHtml(region)} 다른 업소</h2>${listLinks(sameRegion)}` : '';
-  const relCat = sameCat.length ? `<h2>다른 지역 ${escHtml(CAT[v.category] || '')} 추천</h2>${listLinks(sameCat)}` : '';
+  const relRegion = sameRegion.length ? `<h2>${escHtml(region)} 다른 가게</h2>${listLinks(sameRegion)}` : '';
+  const relCat = sameCat.length ? `<h2>다른 동네 ${escHtml(CAT[v.category] || '')}</h2>${listLinks(sameCat)}` : '';
   return `<nav aria-label="breadcrumb"><a href="${S(BASE)}" target="_blank" rel="noopener noreferrer">홈</a> / <a href="${S(BASE + '/' + v.region)}" target="_blank" rel="noopener noreferrer">${escHtml(region)}</a> / <span>${escHtml(v.keyword)}</span></nav>
 ${adMark}<h1>${escHtml(v.keyword)}</h1>${repLinkHtml(v.path)}${inqImg}
 <p>${escHtml(v.description)}</p>${v.cardHook ? para(v.cardHook) : ''}
@@ -214,32 +220,33 @@ function regionBody(regionId, desc, list) {
   const adInfo = ad ? `\n<ul><li><strong>연락처</strong> ${escHtml(ad.tel)}</li><li><strong>문의</strong> 담당 ${escHtml(ad.nick)}</li></ul>` : '';
   const adBar = ad ? `\n<a href="${telHref(ad.tel)}" class="phone-bar flex items-center justify-center gap-3"><span class="text-white font-bold">${escHtml(ad.tel)}</span></a>` : '';
   return `${adMark}<h1>${escHtml(name)} 나이트·클럽</h1>${repLinkHtml('/' + regionId)}${inqImg}${adInfo}${para(desc)}
-<h2>${escHtml(name)} 업소 목록 (${list.length}곳)</h2>${listLinks(list)}
+<h2>${escHtml(name)} 가게 (${list.length}곳)</h2>${listLinks(list)}
 ${napLink(name + ' 밤문화')}${adBar}`;
 }
-function categoryBody(label, key, desc, list) {
+function categoryBody(label, key, desc, list, qa = []) {
   return `<h1>전국 ${escHtml(label)} 전체보기</h1>${para(desc)}
-<h2>${escHtml(label)} 업소 (${list.length}곳)</h2>${listLinks(list)}
+<h2>${escHtml(label)} 가게 (${list.length}곳)</h2>${listLinks(list)}
+${qa.length ? `<h2>${escHtml(label)}, 처음이라면</h2><dl>${qa.map(([q, a]) => `<dt>${escHtml(q)}</dt><dd>${escHtml(a)}</dd>`).join('')}</dl>` : ''}
 ${napLink('전국 ' + label)}`;
 }
 function guideBody(h1, intro) {
   return `<h1>${escHtml(h1)}</h1>${para(intro)}
-${napLink(h1)}`;
+<p><a href="${MAIN}" target="_blank" rel="noopener noreferrer">놀쿨에서 전국 가게 보기 →</a></p>`;
 }
 function homeBody(allVenues, regionsList) {
   const top = allVenues.slice(0, 12);
-  return `<h1>놀쿨 — 전국 나이트·클럽·라운지·룸·요정·호빠 TOP ${allVenues.length}</h1>
-<p>강남부터 부산·울산까지 전국 ${allVenues.length}곳을 현장 검증해 분위기·실장 연락처·위치·이용 안내를 한곳에 정리했습니다. 오늘 갈 곳을 지역과 카테고리로 빠르게 비교하세요.</p>
+  return `<h1>놀쿨 — 전국 나이트·클럽·라운지·룸·요정·호빠 ${allVenues.length}곳</h1>
+<p>강남부터 부산·울산까지 전국 ${allVenues.length}곳의 주소와 여는 시각을 동네별로 모았습니다. 확인하지 못한 것은 그렇다고 적었습니다.</p>
 <h2>카테고리</h2><ul>${categoryPages.map((c) => `<li><a href="${S(BASE + c.path)}" target="_blank" rel="noopener noreferrer">전국 ${escHtml(c.label)}</a></li>`).join('')}</ul>
 <h2>지역별 바로가기</h2><ul>${regionsList.map((r) => `<li><a href="${S(BASE + '/' + r)}" target="_blank" rel="noopener noreferrer">${escHtml(getRegionName(r))}</a></li>`).join('')}</ul>
-<h2>추천 업소</h2>${listLinks(top)}
-${napLink('전국 업소')}`;
+<h2>먼저 볼 가게</h2>${listLinks(top)}
+${napLink('전국 가게')}`;
 }
 
 // 모든 페이지 공통 내부 내비 (dead-end/orphan 0 보장 — 홈·카테고리·허브 상호링크)
 function siteNav() {
   const cats = categoryPages.map((c) => `<a href="${S(BASE + c.path)}" target="_blank" rel="noopener noreferrer">전국 ${escHtml(c.label)}</a>`).join(' · ');
-  const hubs = [['/venues', '전체 업소'], ['/ranking', '인기 랭킹'], ['/map', '지역별 찾기'], ['/magazine', '매거진'], ['/events', '이벤트'], ['/quiz', '밤문화 MBTI'], ['/safety', '안전 가이드'], ['/community', '커뮤니티'], ['/community/guidelines', '가이드라인']]
+  const hubs = [['/venues', '전체 가게'], ['/ranking', '스무 곳'], ['/map', '동네로 찾기'], ['/magazine', '읽을거리'], ['/events', '요일 달력'], ['/quiz', '나에게 맞는 밤'], ['/safety', '안전 가이드'], ['/community', '커뮤니티'], ['/community/guidelines', '글쓰기 약속']]
     .map(([p, l]) => `<a href="${S(BASE + p)}" target="_blank" rel="noopener noreferrer">${escHtml(l)}</a>`).join(' · ');
   return `<nav aria-label="사이트 메뉴"><a href="${S(BASE)}" target="_blank" rel="noopener noreferrer">놀쿨 홈</a> · ${cats} · ${hubs}</nav>`;
 }
@@ -325,7 +332,7 @@ const categoryPages = [
   writePage('/venues', generateHTML({
     title: `나이트·클럽 ${linkVenues.length}곳, 만날 시간으로 고르기`,
     description: desc, canonical: `${BASE}/venues`,
-    bodyHtml: guideBody('전체 업소 목록', '강남부터 울산까지 전국 ' + linkVenues.length + '곳을 지역·분위기·실장·카테고리로 비교하세요.') + listLinks(linkVenues),
+    bodyHtml: guideBody('전체 가게 목록', '강남부터 울산까지 전국 ' + linkVenues.length + '곳입니다. 만날 역에서 가까운 이름을 누르면 주소와 여는 시각이 나옵니다. 시각을 확인하지 못한 곳은 전화로 물어보라고 적었습니다.') + listLinks(linkVenues),
   }));
   count++;
 }
@@ -340,7 +347,7 @@ for (const regionId of regions) {
   // 2026-12-23 — 정적으로 둔 지역 쪽(public/<지역>/index.html · 지금 busan)은 빌드가 그대로 옮긴 파일을 쓴다(앱 지역 쪽으로 덮지 않음 · 사이트맵에는 그대로 들어감)
   if (existsSync(`public/${regionId}/index.html`)) { count++; continue; }
   const name = getRegionName(regionId);
-  const meta = regionMeta[regionId] || { title: `${name} 밤문화 가이드`, desc: `${name} 지역 밤문화 정보를 정리했습니다.` };
+  const meta = regionMeta[regionId] || { title: `${name} 밤문화 가이드`, desc: `${name} 가게의 주소와 여는 시각입니다.` };
   const list = linkVenues.filter((v) => v.region === regionId);
   const desc = finalizeMeta(meta.desc, [`${name}에서 만날 역과 시간을 먼저 정하고 고르세요.`]);
   const breadcrumb = {
@@ -367,54 +374,59 @@ for (const regionId of regions) {
 const catSrc = readFileSync('src/pages/CategoryPage.tsx', 'utf8');
 const catMeta = {};
 for (const m of catSrc.matchAll(/(\w+):\s*\{\s*label:\s*'[^']*',\s*plural:\s*'[^']*',\s*title:\s*'([^']*)',\s*desc:\s*'([^']*)'/g)) {
-  catMeta[m[1]] = { title: m[2], desc: m[3] };
+  const at = catSrc.slice(m.index);
+  const intro = (at.match(/intro: `([^`]*)`/) || [])[1] || '';
+  const gs = catSrc.slice(catSrc.indexOf('const firstVisitGuide'));
+  const gm = gs.match(new RegExp(`\\n  ${m[1]}: \\[([\\s\\S]*?)\\n  \\],`));
+  const qa = gm ? [...gm[1].matchAll(/q: '([^']*)', a: '([^']*)'/g)].map((x) => [x[1], x[2]]) : [];
+  catMeta[m[1]] = { title: m[2], desc: m[3], intro: intro.replace(/\\n/g, '\n'), qa };
 }
 for (const cp of categoryPages) {
   const list = linkVenues.filter((v) => v.category === cp.key);
-  const meta = catMeta[cp.key] || { title: `전국 ${cp.label}`, desc: `전국 ${cp.label} ${list.length}곳 현장 검증.` };
+  const meta = catMeta[cp.key] || { title: `전국 ${cp.label}`, desc: `전국 ${cp.label} ${list.length}곳입니다.` };
   const desc = finalizeMeta(meta.desc, [`전국 ${cp.label} ${list.length}곳을 동네별로 나눠 놓았습니다.`]);
   writePage(cp.path, generateHTML({
     title: meta.title, description: desc, canonical: `${BASE}${cp.path}`,
     ogImage: `${BASE}/og/category-${cp.key}.jpg`,
-    bodyHtml: categoryBody(cp.label, cp.key, meta.desc, list),
+    bodyHtml: categoryBody(cp.label, cp.key, meta.intro || meta.desc, list, meta.qa || []),
   }));
   count++;
 }
 
 // Static guide pages
 const guides = [
-  { path: '/quiz', title: `클럽과 라운지, 나는 어느 쪽일까? 열 가지 물음`, h1: '밤문화 MBTI',
+  { path: '/quiz', title: `클럽과 라운지, 나는 어느 쪽일까? 열 가지 물음`, h1: '나에게 맞는 밤',
     base: '시끄러운 게 좋은지 조용한 게 좋은지, 몇 시에 집에 가고 싶은지 열 번만 고르면 됩니다. 클럽과 나이트, 라운지, 룸 가운데 내게 맞는 쪽을 알려 주고, 그 답에 맞는 동네 가게 목록으로 이어집니다. 친구와 답을 견줘 보세요.',
     extra: [],
-    intro: '10개 질문으로 알아보는 나의 밤문화 유형. 클럽이 맞는지 라운지가 맞는지, 룸이 편한지 답만 고르면 성향이 나옵니다. 결과에 맞는 전국 업소까지 바로 추천해 드리니 오늘 어디서 놀지 1분이면 정해집니다.' },
+    intro: '열 가지 물음에 답하면 클럽과 나이트, 라운지, 룸, 요정 가운데 어디가 편할지 알려 드립니다. 맞고 틀리는 시험이 아니라 일행과 이야기를 꺼내기 좋은 놀이입니다.\n\n시끄러운 곳이 좋은지, 몇 시에 집에 가고 싶은지, 누구와 가는지를 차례로 고르세요. 답이 나오면 그 업종의 가게 목록으로 이어집니다.\n\n넷이 함께 해 보면 서로 다른 답이 나옵니다. 가장 많이 겹친 쪽으로 정하면 다툴 일이 줄어듭니다.' },
   { path: '/safety', title: `술 마신 밤, 집에 가기 전에 볼 번호와 계산기`, h1: '안전 가이드',
     base: '몇 잔을 마셨는지 넣으면 언제쯤 깨는지 어림해 볼 수 있습니다. 경찰 112와 구급 119, 여성긴급전화 1366, 대리운전 번호를 한 화면에 모았습니다. 계산은 어림값이니 한 잔이라도 마셨다면 운전대는 잡지 마세요.',
     extra: [],
-    intro: '즐거운 밤도 안전이 먼저입니다. 혈중 알코올 음주 계산기로 상태를 점검하고, 24시간 긴급 연락처와 대리운전·콜택시 번호를 한 화면에 모았습니다. 무리하지 않고 집까지 무사히 돌아가는 방법을 미리 챙겨 두세요.' },
-  { path: '/magazine', title: `강남과 홍대 중 어디부터? 처음 가는 밤 읽을거리`, h1: '매거진',
+    intro: '술을 마신 날에는 운전대를 잡지 않는 것이 첫째입니다. 마신 잔 수를 넣으면 언제쯤 깨는지 어림해 볼 수 있지만, 사람마다 다르니 어림값으로만 보세요.\n\n위험한 일은 경찰 112, 다치거나 쓰러진 사람은 구급 119, 여성긴급전화는 1366입니다. 많이 취한 일행은 혼자 보내지 말고 옆으로 눕혀 숨을 쉬는지 지켜보세요.\n\n집에 갈 때는 밝은 길에서 택시를 기다리고, 번호판을 일행에게 보내 두세요.' },
+  { path: '/magazine', title: `강남과 홍대 중 어디부터? 처음 가는 밤 읽을거리`, h1: '처음 가는 밤 읽을거리',
     base: '강남이 맞을지 홍대가 맞을지, 나이트가 처음이면 무엇부터 아는 게 좋은지, 룸과 요정은 어떻게 다른지. 가기 전날 밤에 읽기 좋은 세 가지 이야기를 모았습니다. 마음에 드는 동네가 생기면 가게 목록으로 이어서 보세요.',
     extra: [],
-    intro: '현장 경험을 바탕으로 정리한 밤문화 가이드입니다. 강남과 홍대 중 어디부터 갈지, 나이트 초보가 알아둘 점, 룸과 요정의 차이까지 직접 다녀본 시선으로 비교하고 분석했습니다. 처음이라도 감을 잡고 움직일 수 있습니다.' },
-  { path: '/ranking', title: `어디로 갈지 못 정한 밤, 스무 곳부터 훑어보기`, h1: '인기 랭킹 TOP 20',
+    intro: '가기 전날 밤에 읽기 좋은 이야기 세 편입니다.\n\n강남과 홍대, 처음 간다면 어디부터. 두 동네를 가르는 것은 돌아가는 길입니다. 강남은 신논현역과 신사역, 압구정로데오역으로 가게가 흩어져 있어 만날 역을 먼저 정해야 합니다. 홍대는 상수역과 홍대입구역 사이에 모여 있어 걸어서 옮기기 쉽습니다. 옷차림이 신경 쓰인다면 홍대가 마음이 편하고, 저녁 식사부터 차려입고 시작할 생각이라면 강남이 어울립니다. 어느 쪽이든 첫날은 한 곳만 정하세요. 두 곳을 다 보려다 길에서 시간을 보내기 쉽습니다.\n\n나이트가 처음이면 이것부터. 문 앞에서 직원에게 몇 명인지 말하면 자리로 데려다줍니다. 앉기 전에 기본으로 무엇이 나오고 얼마인지 들으세요. 그 한마디가 계산할 때 놀라는 일을 막습니다. 옆자리와 인사를 시켜 주는 곳이 많습니다. 내키지 않으면 「오늘은 저희끼리 있을게요」라고 하면 됩니다. 많은 나이트가 저녁 7시나 8시에 엽니다. 막차로 돌아갈 생각이면 저녁을 일찍 먹고 바로 들어가는 편이 오래 놉니다.\n\n룸과 요정은 무엇이 다를까. 룸은 저녁 식사를 마친 뒤 우리끼리 이야기하고 노래하는 방입니다. 요정은 식사가 곧 자리입니다. 한정식 상이 나오고 국악을 들으며 이야기합니다. 그래서 시간 잡는 법이 다릅니다. 룸은 식사와 사이를 한 시간쯤 비우고, 요정은 상이 나오는 시각에 맞춰 십 분 먼저 닿으면 됩니다. 어른을 모신다면 신을 벗는 방인지, 의자에 앉는지부터 물어보세요. 무릎이 편해야 이야기도 길어집니다.' },
+  { path: '/ranking', title: `어디로 갈지 못 정한 밤, 스무 곳부터 훑어보기`, h1: '처음 고를 때 훑어볼 스무 곳',
     base: '나이트와 클럽, 라운지, 룸, 요정에서 스무 곳을 뽑아 한 줄로 놓았습니다. 동네와 업종을 보고 끌리는 이름을 누르면 가는 길과 여는 시간으로 이어집니다. 오늘 모이는 역에서 가까운 곳부터 좁혀 보세요.',
     extra: [],
-    intro: '실장 연결이 가능한 업소를 우선으로, 전국 나이트·클럽·라운지·룸·요정 인기 업소를 순위로 정리했습니다. 지금 가장 많이 찾는 곳이 어디인지 한눈에 비교하고, 마음에 드는 업소의 상세 정보와 연락 방법까지 바로 확인하세요.' },
-  { path: '/events', title: `금요일과 토요일, 밤은 언제부터 달아오를까`, h1: '이벤트 캘린더',
+    intro: '순위가 아닙니다. 담당 연락처가 있는 곳을 먼저 놓고, 그다음은 서울부터 동네 차례로 놓았습니다. 이름을 누르면 주소와 여는 시각, 물어볼 말이 나옵니다.\n\n고르는 차례는 이렇습니다. 만날 역을 정하고, 그 역에서 가까운 가게를 두 곳만 남기고, 여는 시각이 확인된 쪽을 먼저 봅니다. 둘 다 모르면 전화를 먼저 받는 쪽으로 가면 됩니다.' },
+  { path: '/events', title: `금요일과 토요일, 밤은 언제부터 달아오를까`, h1: '요일마다 다른 밤',
     base: '요일마다 밤이 어떻게 다른지 달력으로 봅니다. 금요일과 토요일에 사람이 모이는 때, 평일에 한가하게 놀기 좋은 때를 견줘 보고 약속 날짜를 고르세요. 가게마다 여는 날이 다르니 출발 전에 한 번 더 물어보세요.',
     extra: [],
-    intro: '금요 나이트 피크타임, 토요 클럽 DJ 파티, 평일 이벤트까지 전국 밤문화 주요 일정을 한눈에 모았습니다. 요일과 시간대별로 분위기가 어떻게 달라지는지 미리 확인하고, 오늘 어디서 놀지 동선을 짜는 데 활용하세요.' },
-  { path: '/map', title: `오늘 만날 동네만 고르세요, 가까운 가게 찾기`, h1: '지역별 업소 찾기',
+    intro: '금요일은 일이 끝나는 시각이 저마다 달라 늦게 모입니다. 저녁 식사 자리를 먼저 정하고 거기서 함께 옮기면 덜 엇갈립니다.\n\n토요일은 한두 시간 더 늦게 닫는 가게가 있습니다. 사람이 많은 날이니 돌아올 차편을 먼저 정하세요.\n\n화요일부터 목요일은 자리를 고르기 쉽습니다. 대신 평일에 쉬는 가게와 일찍 닫는 가게가 있고, 클럽은 금·토에만 여는 곳도 있으니 여는지부터 확인하세요.' },
+  { path: '/map', title: `오늘 만날 동네만 고르세요, 가까운 가게 찾기`, h1: '동네로 찾기',
     base: '서울과 경기, 부산, 대구, 광주, 대전까지 동네 이름을 누르면 그 동네 가게만 나옵니다. 약속 장소가 정해졌다면 가장 빠른 길입니다. 가게를 누르면 주소와 여는 시간, 예약할 때 물어볼 말로 이어집니다.',
     extra: [],
-    intro: '지역만 고르면 끝입니다. 전국 나이트·클럽·라운지·룸·요정을 지역별로 모아 두어, 내 주변이나 가려는 동네의 업소를 빠르게 찾을 수 있습니다. 각 업소의 분위기와 실장 연결 방법, 위치까지 한 번에 확인하고 오늘 갈 곳을 정하세요.' },
+    intro: '만날 동네를 누르면 그 동네 가게와 주소가 나옵니다. 약속 장소가 정해졌다면 가장 빠른 길입니다.\n\n동네가 아직 안 정해졌다면 일행이 사는 곳의 한가운데 역을 고르세요. 돌아가는 길이 비슷해야 마지막까지 함께 놉니다.\n\n가게를 누르면 가까운 역과 여는 시각, 예약할 때 물어볼 말로 이어집니다.' },
   { path: '/community', title: `다녀온 이야기와 같이 갈 사람, 여기에 적어요`, h1: '커뮤니티',
     base: '어디가 좋았는지, 누구와 가면 재밌는지 회원들이 적는 곳입니다. 가기 전에 궁금한 것을 물어봐도 되고, 다녀온 뒤에 한 줄 남겨도 됩니다. 처음이라면 지켜야 할 약속부터 읽고 편하게 글을 써 보세요.',
     extra: [],
-    intro: '전국 밤문화 솔직 후기와 꿀팁, 파티 모집까지 진짜 경험한 사람들의 이야기를 나누는 공간입니다. 광고가 아니라 실제로 다녀온 사람들의 생생한 코멘트를 먼저 확인하고, 궁금한 점이 있으면 편하게 물어보세요.' },
-  { path: '/community/guidelines', title: `글쓰기 전에 읽는 약속, 이런 글은 지웁니다`, h1: '커뮤니티 가이드라인',
+    intro: '글은 놀쿨 커뮤니티에 적습니다. 처음 쓰는 분을 위해 답이 잘 달리는 글쓰기를 모았습니다.\n\n질문에는 언제 가는지, 몇 명인지, 어느 동네인지 셋을 적으세요. 후기에는 간 날과 들어간 시각을 먼저 적으세요. 같은 가게도 요일마다 다릅니다.\n\n같이 갈 사람을 찾을 때 첫 만남은 사람 많은 역 출구나 카페로 정하세요. 돈을 먼저 보내 달라는 사람은 피하고, 다른 사람의 이름과 전화번호는 적지 마세요.' },
+  { path: '/community/guidelines', title: `글쓰기 전에 읽는 약속, 이런 글은 지웁니다`, h1: '글쓰기 약속',
     base: '욕설과 거짓 정보, 다른 사람을 괴롭히는 글은 지웁니다. 어떤 글이 괜찮고 어떤 글이 안 되는지, 신고는 어떻게 하는지 짧게 적었습니다. 서로 얼굴을 모르는 곳이라 더 조심해야 할 것도 함께 담았으니 먼저 읽어 주세요.',
     extra: [],
-    intro: '서로 존중하는 커뮤니티를 위한 가이드라인입니다. 욕설과 허위정보, 불법광고는 삭제되며 건강한 밤문화 이야기만 남깁니다. 모두가 편하게 정보를 나눌 수 있는 공간이 되도록 함께 지켜 주세요. 신고는 운영진이 빠르게 확인합니다.' },
+    intro: '서로 존중합니다. 욕설과 거짓 정보, 다른 사람을 괴롭히는 글은 지웁니다. 가 보지 않은 가게의 후기도 올리지 않습니다.\n\n제목에는 가게 이름을 정확히 적고, 후기에는 다녀온 날짜를 함께 적어 주세요. 다른 사람의 이름과 전화번호, 허락받지 않은 사진은 올리지 않습니다.\n\n문제가 있는 글을 보면 신고 단추를 누르고 어떤 점이 문제인지 한 줄 적어 주세요.' },
 ];
 for (const g of guides) {
   writePage(g.path, generateHTML({
@@ -432,7 +444,7 @@ for (const v of venues) {
   const c = CONTENT[v.id] || {};
   const description = finalizeMeta(desc0, [
     `${v.keyword} 가는 길과 여는 시간, 예약할 때 물어볼 말을 정리했습니다.`,
-    `방문 전 ${v.keyword} 정보를 확인하고 ${v.seoArea} ${CAT[v.category] || ''} 중에서 비교해 보세요.`,
+    `가기 전에 ${v.keyword} 여는 시각을 한 번 더 확인하세요.`,
   ]);
 
   const breadcrumb = {
@@ -451,7 +463,7 @@ for (const v of venues) {
   if (v.phone && v.phone !== '별도문의') localBusiness.telephone = v.phone;
   if (venueAds[v.id]) localBusiness.telephone = `+82-${venueAds[v.id].tel.slice(1)}`;   // 일산83-1 — 광고주 쪽(이 사이트 광고주 쪽과 같은 +82 꼴)
   if (v.address) localBusiness.address = { '@type': 'PostalAddress', streetAddress: v.address, addressLocality: v.area, addressCountry: 'KR' };
-  const oh = parseHours(v.hours);
+  const oh = v.hoursLd ? v.hoursLd.split(' | ') : parseHours(v.hours);
   if (oh) localBusiness.openingHours = oh;
 
   const jsonLd = [breadcrumb, localBusiness];

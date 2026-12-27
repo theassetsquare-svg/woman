@@ -15,29 +15,29 @@ interface RecurringEvent {
 
 const recurringEvents: RecurringEvent[] = [
   {
-    id: 'friday-peak',
-    title: '금요일 밤 — 전국 나이트 피크타임',
+    id: 'friday',
+    title: '금요일, 퇴근하고 바로 가는 날',
     description:
-      '전국 나이트클럽이 가장 붐비는 시간대. 강남·수원·부산 등 주요 지역 나이트에서 금요 밤 특별 무대가 운영됩니다.',
-    dayLabel: '매주 금요일',
+      '일이 끝나는 시각이 저마다 달라 늦게 모이는 날입니다. 저녁 식사 자리를 먼저 정하고 거기서 함께 옮기면 덜 엇갈립니다. 자리가 있는지는 낮에 전화로 물어 두세요.',
+    dayLabel: '금요일',
     dayNumbers: [5],
     color: '#D4A574',
   },
   {
-    id: 'saturday-dj',
-    title: '토요일 밤 — 클럽 DJ 파티 시즌',
+    id: 'saturday',
+    title: '토요일, 가장 늦게까지 노는 날',
     description:
-      '주말 클럽 파티의 절정. 홍대, 강남, 이태원 등 클럽 밀집 지역에서 게스트 DJ 이벤트가 집중됩니다.',
-    dayLabel: '매주 토요일',
+      '금요일과 토요일에는 한두 시간 더 늦게 닫는 가게가 있습니다. 가게 쪽에 「금·토」 시각을 따로 적어 두었습니다. 사람이 많은 날이니 돌아올 차편을 먼저 정하세요.',
+    dayLabel: '토요일',
     dayNumbers: [6],
     color: '#C49A6C',
   },
   {
-    id: 'weekday-event',
-    title: '평일 이벤트 — 화수목 할인 시간대',
+    id: 'weekday',
+    title: '화요일부터 목요일, 넓게 앉는 날',
     description:
-      '화요일부터 목요일까지 여유롭게 즐길 수 있는 시간대. 평일 방문 시 비교적 한산한 분위기에서 여유로운 경험이 가능합니다.',
-    dayLabel: '매주 화·수·목',
+      '자리를 고르기 쉬운 날입니다. 대신 평일에 쉬는 가게와 일찍 닫는 가게가 있으니 여는지부터 확인하세요. 클럽은 금·토에만 여는 곳도 있습니다.',
+    dayLabel: '화 · 수 · 목요일',
     dayNumbers: [2, 3, 4],
     color: '#B08A5C',
   },
@@ -89,47 +89,20 @@ export default function EventsPage() {
     url: '/events',
   });
 
-  /* JSON-LD for a sample event (Friday night peak) */
-  const nextFriday = new Date(now);
-  nextFriday.setDate(today + ((5 - now.getDay() + 7) % 7 || 7));
-  const fridayISO = nextFriday.toISOString().split('T')[0];
-
-  const eventJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: '금요일 밤 — 전국 나이트 피크타임',
-    startDate: `${fridayISO}T21:00:00+09:00`,
-    endDate: `${fridayISO}T03:00:00+09:00`,
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    description:
-      '전국 나이트클럽이 가장 붐비는 시간대. 강남·수원·부산 등 주요 지역 나이트에서 금요 밤 특별 무대가 운영됩니다.',
-    organizer: {
-      '@type': 'Organization',
-      name: '여성이 편안한 밤문화',
-      url: 'https://ff.nolcool.com',
-    },
-  };
-
   return (
     <div className="px-4 py-8" style={{ maxWidth: 480, margin: '0 auto' }}>
-      {/* JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
-      />
-
       {/* Breadcrumb */}
       <nav className="text-xs text-[#555555] mb-4 flex items-center">
         <Link to="/" target="_blank" rel="noopener noreferrer" className="hover:text-accent min-h-[44px] inline-flex items-center">
           홈
         </Link>
         <span className="mx-1">/</span>
-        <span className="text-[#111111] font-semibold">이벤트</span>
+        <span className="text-[#111111] font-semibold">요일 달력</span>
       </nav>
 
-      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">이벤트 캘린더</h1>
+      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">요일마다 다른 밤</h1>
       <p className="text-base text-[#333333] leading-relaxed mb-6">
-        전국 밤문화 주요 일정을 바로 확인하자.
+        어느 날 만날지 정하기 좋게 요일마다 색을 달리했습니다. 가게마다 여는 날이 다르니 고른 뒤에 한 번 물어보세요.
       </p>
 
       {/* Calendar */}
@@ -182,9 +155,9 @@ export default function EventsPage() {
         ))}
       </section>
 
-      {/* Event cards */}
+      {/* 요일 안내 */}
       <section className="mb-8">
-        <h2 className="text-xl font-extrabold text-[#111111] mb-4">정기 이벤트</h2>
+        <h2 className="text-xl font-extrabold text-[#111111] mb-4">요일을 고르는 법</h2>
         <div className="space-y-3">
           {recurringEvents.map((evt) => (
             <div
@@ -199,7 +172,7 @@ export default function EventsPage() {
                 <span className="text-xs font-bold text-[#555555]">{evt.dayLabel}</span>
               </div>
               <h3 className="text-base font-extrabold text-[#111111] mb-1">{evt.title}</h3>
-              <p className="text-sm text-[#333333] leading-relaxed">{evt.description}</p>
+              <p className="text-base text-[#333333] leading-relaxed">{evt.description}</p>
             </div>
           ))}
         </div>
@@ -213,7 +186,7 @@ export default function EventsPage() {
           rel="noopener noreferrer"
           className="main-hook-banner inline-block text-center px-6 py-3"
         >
-          <p className="font-black text-base mb-1">이벤트 등록은 놀쿨에서</p>
+          <p className="font-black text-base mb-1">오늘 여는 곳 찾기</p>
           <p className="text-sm opacity-80">놀쿨에서 더 보기 →</p>
         </a>
       </div>

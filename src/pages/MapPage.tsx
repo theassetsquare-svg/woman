@@ -46,17 +46,17 @@ export default function MapPage() {
           홈
         </Link>
         <span className="mx-1">/</span>
-        <span className="text-[#111111] font-semibold">지역별 업소 찾기</span>
+        <span className="text-[#111111] font-semibold">동네로 찾기</span>
       </nav>
 
-      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">지역별 업소 찾기</h1>
+      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">동네로 찾기</h1>
       <p className="text-base text-[#333333] leading-relaxed mb-6">
-        지역을 선택하면 해당 지역의 업소를 확인된다.
+        만날 동네를 누르면 그 동네 가게와 주소가 나옵니다.
       </p>
 
       {/* Region grid */}
       <section className="mb-8">
-        <h2 className="text-xl font-extrabold text-[#111111] mb-4">지역 선택</h2>
+        <h2 className="text-xl font-extrabold text-[#111111] mb-4">동네 고르기</h2>
         <div className="grid grid-cols-4 gap-2">
           {activeRegions.map((r) => {
             const count = venues.filter((v) => v.region === r.id).length;
@@ -88,7 +88,7 @@ export default function MapPage() {
       {selectedRegion && (
         <section className="mb-8">
           <h2 className="text-xl font-extrabold text-[#111111] mb-4">
-            {selectedRegionName} 업소 ({regionVenues.length}곳)
+            {selectedRegionName} 가게 ({regionVenues.length}곳)
           </h2>
           <div className="space-y-3">
             {regionVenues.map((venue) => (
@@ -117,7 +117,7 @@ export default function MapPage() {
                     rel="noopener noreferrer"
                     className="inline-block text-xs text-accent hover:text-accent-hover font-semibold"
                   >
-                    카카오맵에서 정확한 위치 확인 →
+                    카카오맵에서 위치 보기 →
                   </a>
                 )}
               </div>
@@ -128,7 +128,7 @@ export default function MapPage() {
 
       {!selectedRegion && (
         <p className="text-center text-sm text-[#555555] py-8 mb-8">
-          위 지역 버튼을 선택하면 해당 지역 업소 목록이 표시됩니다.
+          위에서 동네를 누르면 여기에 가게가 나옵니다.
         </p>
       )}
 
@@ -141,7 +141,7 @@ export default function MapPage() {
           className="main-hook-banner inline-block text-center px-6 py-3"
         >
           <p className="font-black text-base mb-1">놀쿨에서 더 보기</p>
-          <p className="text-sm opacity-80">전국 업소 정보 한 번에 →</p>
+          <p className="text-sm opacity-80">전국 가게를 동네별로 →</p>
         </a>
       </div>
     </div>

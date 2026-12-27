@@ -6,28 +6,34 @@ const MAIN = getMainLink();
 
 const articles = [
   {
-    id: 1,
-    title: '강남 vs 홍대 — 처음 간다면 어디?',
-    excerpt:
-      '강남은 대형 나이트와 고급 라운지가 밀집한 정통 코스이고, 홍대는 클럽 중심의 자유로운 분위기가 매력입니다. 첫 방문이라면 본인 취향에 맞는 분위기를 먼저 파악하는 것이 핵심입니다.',
-    category: '비교 가이드',
-    readingTime: '3분',
+    title: '강남과 홍대, 처음 간다면 어디부터',
+    category: '동네 고르기',
+    to: '/map',
+    body: [
+      '두 동네를 가르는 것은 돌아가는 길입니다. 강남은 신논현역과 신사역, 압구정로데오역으로 가게가 흩어져 있어 만날 역을 먼저 정해야 합니다. 홍대는 상수역과 홍대입구역 사이에 모여 있어 걸어서 옮기기 쉽습니다.',
+      '옷차림이 신경 쓰인다면 홍대가 마음이 편하고, 저녁 식사부터 차려입고 시작할 생각이라면 강남이 어울립니다.',
+      '어느 쪽이든 첫날은 한 곳만 정하세요. 두 곳을 다 보려다 길에서 시간을 보내기 쉽습니다.',
+    ],
   },
   {
-    id: 2,
-    title: '나이트 처음이면 이것만 알면 된다',
-    excerpt:
-      '입장 시간, 드레스코드, 실장 연결 방법까지 — 나이트클럽 첫 방문 전 꼭 알아야 할 기본기를 정리했습니다. 미리 알고 가면 어색함 없이 즐길 수 있습니다.',
-    category: '초보 가이드',
-    readingTime: '4분',
+    title: '나이트가 처음이면 이것부터',
+    category: '처음 가는 사람',
+    to: '/nights',
+    body: [
+      '문 앞에서 직원에게 몇 명인지 말하면 자리로 데려다줍니다. 앉기 전에 기본으로 무엇이 나오고 얼마인지 들으세요. 그 한마디가 계산할 때 놀라는 일을 막습니다.',
+      '옆자리와 인사를 시켜 주는 곳이 많습니다. 내키지 않으면 「오늘은 저희끼리 있을게요」라고 하면 됩니다.',
+      '많은 나이트가 저녁 7시나 8시에 엽니다. 막차로 돌아갈 생각이면 저녁을 일찍 먹고 바로 들어가는 편이 오래 놉니다.',
+    ],
   },
   {
-    id: 3,
-    title: '프라이빗하게 즐기고 싶다면 — 룸과 요정 비교',
-    excerpt:
-      '단체 모임이나 접대 자리에서 선택지가 되는 룸과 요정, 각각의 분위기와 운영 방식은 상당히 다릅니다. 목적에 맞는 선택이 만족도를 크게 좌우합니다.',
-    category: '심층 분석',
-    readingTime: '5분',
+    title: '룸과 요정은 무엇이 다를까',
+    category: '모임 자리',
+    to: '/yojeong',
+    body: [
+      '룸은 저녁 식사를 마친 뒤 우리끼리 이야기하고 노래하는 방입니다. 요정은 식사가 곧 자리입니다. 한정식 상이 나오고 국악을 들으며 이야기합니다.',
+      '그래서 시간 잡는 법이 다릅니다. 룸은 식사와 사이를 한 시간쯤 비우고, 요정은 상이 나오는 시각에 맞춰 십 분 먼저 닿으면 됩니다.',
+      '어른을 모신다면 신을 벗는 방인지, 의자에 앉는지부터 물어보세요. 무릎이 편해야 이야기도 길어집니다.',
+    ],
   },
 ];
 
@@ -47,35 +53,27 @@ export default function MagazinePage() {
           홈
         </Link>
         <span className="mx-1">/</span>
-        <span className="text-[#111111] font-semibold">매거진</span>
+        <span className="text-[#111111] font-semibold">읽을거리</span>
       </nav>
 
-      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">매거진</h1>
+      <h1 className="text-2xl font-extrabold text-[#111111] mb-2">처음 가는 밤 읽을거리</h1>
       <p className="text-base text-[#333333] leading-relaxed mb-6">
-        현장 경험을 바탕으로 정리한 밤문화 가이드. 비교, 분석, 초보 안내까지.
+        가기 전날 밤에 읽기 좋은 이야기 세 편입니다.
       </p>
 
-      {/* Article cards */}
+      {/* 글 세 편 — 이 쪽에서 끝까지 읽는다 */}
       <div className="space-y-4 mb-8">
-        {articles.map((article) => (
-          <a
-            key={article.id}
-            href={MAIN}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block p-5 bg-white border-2 border-rosegold rounded-xl hover:border-accent transition-colors"
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold text-accent bg-surface-warm px-2 py-0.5 rounded-full">
-                {article.category}
-              </span>
-              <span className="text-xs text-[#555555]">읽기 {article.readingTime}</span>
-            </div>
-            <h2 className="text-lg font-extrabold text-[#111111] leading-snug mb-2">
-              {article.title}
-            </h2>
-            <p className="text-sm text-[#333333] leading-relaxed">{article.excerpt}</p>
-          </a>
+        {articles.map((a) => (
+          <article key={a.title} className="p-5 bg-white border-2 border-rosegold rounded-xl">
+            <span className="text-sm font-bold text-accent bg-surface-warm px-2 py-0.5 rounded-full">{a.category}</span>
+            <h2 className="text-lg font-extrabold text-[#111111] leading-snug mt-2 mb-2">{a.title}</h2>
+            {a.body.map((t) => (
+              <p key={t} className="text-base text-[#333333] leading-[1.85] mb-3">{t}</p>
+            ))}
+            <Link to={a.to} target="_blank" rel="noopener noreferrer" className="text-accent font-bold text-base min-h-[44px] inline-flex items-center">
+              가게 목록으로 이어서 보기 →
+            </Link>
+          </article>
         ))}
       </div>
 
@@ -88,7 +86,7 @@ export default function MagazinePage() {
           className="main-hook-banner inline-block text-center px-6 py-3"
         >
           <p className="font-black text-base mb-1">놀쿨에서 더 보기</p>
-          <p className="text-sm opacity-80">더 많은 매거진 콘텐츠 →</p>
+          <p className="text-sm opacity-80">동네별 가게와 이야기 →</p>
         </a>
       </div>
     </div>

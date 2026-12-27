@@ -24,43 +24,41 @@ export default function GuidelinesPage() {
       <div className="space-y-6">
         <section className="content-section">
           <h2 className="text-lg">기본 원칙</h2>
-          <ul className="space-y-2 text-sm text-[#333333] leading-relaxed">
+          <ul className="space-y-2 text-base text-[#333333] leading-relaxed">
             <li>서로 존중합니다. 인격 모독, 혐오 발언, 차별적 표현은 금지합니다.</li>
             <li>직접 경험한 사실만 적습니다. 허위 후기, 과장된 정보는 삭제됩니다.</li>
-            <li>불법 광고, 스팸, 도배는 즉시 삭제됩니다.</li>
+            <li>홍보 글과 같은 글 여러 번 올리기는 지웁니다.</li>
             <li>개인정보 노출은 금지합니다. 본인 동의 없는 사진·연락처 게시는 삭제됩니다.</li>
           </ul>
         </section>
 
         <section className="content-section">
           <h2 className="text-lg">글 작성 규칙</h2>
-          <ul className="space-y-2 text-sm text-[#333333] leading-relaxed">
-            <li>제목에 업소명을 정확히 작성합니다.</li>
-            <li>후기는 방문 날짜와 함께 적으면 더 도움이 됩니다.</li>
-            <li>욕설이 포함된 글은 필터링 후 자동 삭제됩니다.</li>
+          <ul className="space-y-2 text-base text-[#333333] leading-relaxed">
+            <li>제목에 가게 이름을 정확히 작성합니다.</li>
+            <li>후기는 다녀온 날짜와 함께 적으면 더 도움이 됩니다.</li>
+            <li>욕설이 담긴 글은 지웁니다.</li>
             <li>같은 내용 반복 게시 (도배)는 계정 제한 사유입니다.</li>
           </ul>
         </section>
 
         <section className="content-section">
           <h2 className="text-lg">신고 절차</h2>
-          <ul className="space-y-2 text-sm text-[#333333] leading-relaxed">
+          <ul className="space-y-2 text-base text-[#333333] leading-relaxed">
             <li>부적절한 글 발견 시 "신고" 버튼을 눌러주세요.</li>
-            <li>신고 접수 후 24시간 내 검토합니다.</li>
+            <li>어떤 점이 문제인지 한 줄 적어 주시면 살펴보기 쉽습니다.</li>
             <li>가이드라인 위반 확인 시 해당 글은 삭제됩니다.</li>
             <li>반복 위반 시 계정이 제한됩니다.</li>
           </ul>
         </section>
 
         <section className="content-section">
-          <h2 className="text-lg">레벨 시스템</h2>
-          <div className="space-y-2 text-sm text-[#333333] leading-relaxed">
-            <p>활동에 따라 레벨이 올라갑니다:</p>
-            <ul className="space-y-1.5 ml-4">
-              <li>뉴비 → 클러버 → 파티피플 → VIP → 레전드</li>
-              <li>글 작성 +20P / 리뷰 작성 +50P / 댓글 +5P / 출석 +10P</li>
-            </ul>
-          </div>
+          <h2 className="text-lg">얼굴을 모르는 사이라서</h2>
+          <ul className="space-y-2 text-base text-[#333333] leading-relaxed">
+            <li>처음 만나는 사람과는 밝고 사람 많은 곳에서 만나세요.</li>
+            <li>돈을 먼저 보내 달라는 말에는 답하지 마세요.</li>
+            <li>위험하다고 느끼면 자리를 뜨고 112에 전화하세요.</li>
+          </ul>
         </section>
       </div>
 

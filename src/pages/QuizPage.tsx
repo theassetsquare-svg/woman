@@ -26,7 +26,7 @@ const types: MBTIType[] = [
   { name: '감성 힐러', emoji: '🍷', desc: '조용한 음악과 좋은 술. 대화가 있는 밤을 원하는 타입.', category: 'lounge' },
   { name: '소셜 나비', emoji: '🦋', desc: '새로운 사람 만나는 걸 좋아하는 사교형. 부킹 문화가 맞아.', category: 'night' },
   { name: '프라이빗 킹', emoji: '👑', desc: '우리끼리만의 공간. 룸이나 요정이 딱이야.', category: 'room' },
-  { name: 'VIP 마스터', emoji: '💎', desc: '최고급 경험만. 예산은 의미 없고, 퀄리티가 전부.', category: 'club' },
+  { name: 'VIP 마스터', emoji: '💎', desc: '제대로 차려입고 크게 노는 밤이 좋은 타입.', category: 'club' },
   { name: '비즈니스 프로', emoji: '🤝', desc: '접대와 격조. 전통 요정에서 품격 있는 자리.', category: 'yojeong' },
   { name: '여유로운 밤', emoji: '🌙', desc: '시끄러운 건 싫고, 편안하게 즐기고 싶은 타입.', category: 'lounge' },
   { name: '올나잇 전사', emoji: '🔥', desc: '새벽까지 멈추지 않는 체력파. 에너지가 곧 나의 무기.', category: 'club' },
@@ -70,7 +70,7 @@ export default function QuizPage() {
       <nav className="breadcrumb mb-6" aria-label="경로">
         <Link to="/" target="_blank" rel="noopener noreferrer">홈</Link>
         <span aria-hidden="true">/</span>
-        <span className="text-[#111111] font-medium">밤문화 MBTI</span>
+        <span className="text-[#111111] font-medium">나에게 맞는 밤</span>
       </nav>
 
       {!isComplete ? (
@@ -104,7 +104,7 @@ export default function QuizPage() {
 
           {recommendedVenues.length > 0 && (
             <div className="text-left mb-8">
-              <h2 className="text-lg font-extrabold text-[#111111] mb-4">추천 업소</h2>
+              <h2 className="text-lg font-extrabold text-[#111111] mb-4">이런 곳은 어때요</h2>
               <div className="space-y-3">
                 {recommendedVenues.map((v) => (
                   <Link
@@ -125,8 +125,8 @@ export default function QuizPage() {
           <div className="flex flex-col gap-3">
             <button onClick={restart} className="btn-secondary text-sm">다시 하기</button>
             <a href={MAIN} target="_blank" rel="noopener noreferrer" className="main-hook-banner block">
-              <p className="font-black text-base mb-1">AI가 더 정확하게 추천</p>
-              <p className="text-sm opacity-80">놀쿨에서 확인 →</p>
+              <p className="font-black text-base mb-1">다른 가게도 둘러보기</p>
+              <p className="text-sm opacity-80">놀쿨에서 보기 →</p>
             </a>
           </div>
         </div>

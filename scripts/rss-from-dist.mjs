@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const OUT = process.argv[2] || 'dist', LIMIT = +process.argv[3] || 50, FILES = (process.argv[4] || 'rss.xml').split(',');
 process.on('uncaughtException', (e) => { console.log('RSS: 못 만듦, 앞 파일을 그대로 둠 — ' + e.message); process.exit(0); });
-const slash = (u) => u.replace(/\/$/, '');
+const slash = (u) => { try { u = decodeURI(u); } catch {} return u.replace(/\/$/, ''); };
 const un = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const flat = (s) => un(s.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -37,7 +37,8 @@ const items = [];
 for (const u of urls.sort((a, b) => b.d.localeCompare(a.d))) {
   if (items.length >= LIMIT) break;
   const p = decodeURIComponent(new URL(u.loc).pathname);
-  if (p === '/') continue;
+  // 글이 아니라 누르는 놀이 · 목록 화면은 뺀다
+  if (p === '/' || /^\/(quiz|roulette|vs|ranking|map|gallery|chat|events|community)\//.test(p)) continue;
   const f = [path.join(OUT, p, 'index.html'), path.join(OUT, p.replace(/\/$/, '') + '.html')].find((x) => fs.existsSync(x));
   if (!f) continue;
   const h = fs.readFileSync(f, 'utf8');

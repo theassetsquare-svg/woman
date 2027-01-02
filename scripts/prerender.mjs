@@ -496,7 +496,7 @@ for (const v of venues) {
 {
   const staticPaths = ['/', '/venues', ...categoryPages.map((c) => c.path), '/quiz', '/safety', '/magazine', '/ranking', '/events', '/map', '/community', '/community/guidelines'];
   const all = [...staticPaths, ...regions.map((r) => `/${r}`), ...venues.map((v) => v.path)].filter((p) => !NOINDEX.has(p));   // 정리68-2 — noindex 쪽은 사이트맵에서 뺌
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜(새벽에 하루 이르게 적히던 것)
+  const today = '2026-12-27';   // 글을 마지막으로 고친 날. 올릴 때마다 오늘로 적으면 구글 사이트맵 안내(정말 고쳤을 때만)에 어긋난다. 글을 고치면 이 날짜도 고친다
   const NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
   const urls = all.map((p) => {
     const loc = p === '/' ? `${BASE}/` : `${BASE}${p}/`;

@@ -13,7 +13,6 @@ const 쪽들 = readdirSync('public', { withFileTypes: true })
 for (const d of ['seoul-etc/sinlim-grandprix-night', 'ilsan/myeongwolgwan', 'seongnam/shampoo-night', 'busan/yeonsan-mul-night', 'busan/mul-night']) if (existsSync(`public/${d}/index.html`)) 쪽들.push(d);
 writeFileSync('dist/index.html', readFileSync('dedicated/home.html', 'utf8'));
 let sm = readFileSync('dist/sitemap.xml', 'utf8');
-const 오늘 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 let 더함 = 0;
 // 일산83-1(2026-11-15) — 광고주 세트의 「사이트맵 그림 줄」: 이 목록의 쪽만 그 쪽 og:image(1:1 광고주 카드)를 그림 줄로 단다 · 다른 쪽 줄은 그대로
 const 그림줄쪽 = new Set(['ilsan/myeongwolgwan', 'busan/yeonsan-mul-night', 'busan/mul-night']);
@@ -26,7 +25,7 @@ for (const d of 쪽들) {
   const loc = `${HOST}/${d}/`;
   if (sm.includes(`<loc>${loc}</loc>`)) continue;
   const 그림 = 그림줄쪽.has(d) ? `<image:image><image:loc>${쪽그림(d)}</image:loc></image:image>` : '';
-  sm = sm.replace('</urlset>', `  <url><loc>${loc}</loc><lastmod>${오늘}</lastmod>${그림}</url>\n</urlset>`); 더함++;
+  sm = sm.replace('</urlset>', `  <url><loc>${loc}</loc>${그림}</url>\n</urlset>`); 더함++;
 }
 if (sm.includes('<image:image>') && !sm.includes('xmlns:image=')) {
   const 앞 = sm;

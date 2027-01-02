@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/gate-darkpatterns.mjs && node scripts/dedicated-home.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/gate-darkpatterns.mjs && node scripts/dedicated-home.mjs && node scripts/rss-from-dist.mjs dist 100 rss.xml,feed.xml",
     "lint": "eslint .",
     "preview": "vite preview",
     "gen:card-copy": "node scripts/gen-card-copy.mjs",
